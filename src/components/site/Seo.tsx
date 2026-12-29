@@ -15,7 +15,8 @@ function setMeta(attr: 'name' | 'property', key: string, value: string) {
 
 /** Met à jour titre, description, canonique et Open Graph lors de la navigation côté client. */
 export function Seo() {
-  const { pathname } = useLocation()
+  // Les hébergeurs statiques ajoutent une barre oblique finale (/offres → /offres/) : même page.
+  const pathname = useLocation().pathname.replace(/(.)\/+$/, '$1')
   useEffect(() => {
     const page = seoFor(pathname) ?? { title: 'Page introuvable – Maison Clerc', description: 'Cette page n’existe pas ou a été déplacée.' }
     document.title = page.title
