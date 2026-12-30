@@ -4,7 +4,7 @@ import { CircleCheck, Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Checkbox, FieldError, Input, Label, NativeSelect, Textarea } from '@/components/ui/form'
 import { submitDemande, type Demande } from '@/lib/submit'
-import { CHOIX_CONTACT } from '@/data/catalogue'
+import { CHOIX_CONTACT, type ChantierId } from '@/data/catalogue'
 import { METIERS } from '@/data/domaines'
 import { cn } from '@/lib/utils'
 
@@ -147,11 +147,11 @@ function focusFirstError(form: HTMLFormElement, errors: Errors) {
 
 /* ---------- Formulaire de contact ---------- */
 
-/** Valeur de départ de « Ce qui vous intéresse » : uniquement un choix connu (?formule=<id>). */
+/** Valeur de départ de « Ce qui vous intéresse » : uniquement un choix connu (?chantier=<id>). */
 /** Métier transmis par le lien (?metier=…), s'il fait partie des choix proposés. */
 const metierInitial = (m: string | null): string => (m && (METIERS as readonly string[]).includes(m) ? m : '')
 
-function formuleInitiale(id: string | null): string {
+function chantierInitial(id: string | null): string {
   return CHOIX_CONTACT.some((c) => c.id === id) ? id! : ''
 }
 
@@ -162,10 +162,10 @@ const PREFS = [
 ] as const
 
 export function ContactForm() {
-  // ?formule=<id> : présélectionne « Ce qui vous intéresse »
+  // ?chantier=<id> : présélectionne « Ce qui vous intéresse »
   const [params] = useSearchParams()
   const f = useForm({
-    service: formuleInitiale(params.get('formule')),
+    service: chantierInitial(params.get('chantier')),
     nom: '',
     entreprise: '',
     metier: metierInitial(params.get('metier')),
@@ -308,9 +308,9 @@ export function ContactForm() {
   )
 }
 
-/* ---------- Formulaire du test « Quelle formule pour vous ? » ---------- */
+/* ---------- Formulaire du test « Quels chantiers pour vous ? » ---------- */
 
-export function TestForm({ formuleId, metier, details }: { formuleId: string | null; metier?: string; details: Record<string, unknown> }) {
+export function TestForm({ chantiers, metier, details }: { chantiers: ChantierId[]; metier?: string; details: Record<string, unknown> }) {
   const f = useForm({ prenom: '', email: '', telephone: '' })
   const onSubmit = async (ev: FormEvent<HTMLFormElement>) => {
     ev.preventDefault()
@@ -325,14 +325,14 @@ export function TestForm({ formuleId, metier, details }: { formuleId: string | n
       // « diagnostic » : valeur technique attendue par la table demandes (supabase/demandes.sql)
       source: 'diagnostic',
       origine: 'diagnostic',
-      service: formuleId ?? undefined,
+      service: chantiers[0] ?? 'je-ne-sais-pas',
       metier,
       website: f.website,
       prenom: f.values.prenom,
       email: f.values.email,
       telephone: f.values.telephone || undefined,
       consentement: true,
-      details,
+      details: { ...details, chantiers },
     })
     if (res.ok) f.setStatus('done')
     else {

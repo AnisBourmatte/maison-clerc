@@ -41,7 +41,7 @@ GitHub Pages : `.github/workflows/pages.yml` construit et publie le site à chaq
 
 ## Contenus
 
-- Formules et tarifs : `src/data/catalogue.ts`.
+- Catalogue des neuf chantiers, démarche, repères de prix et offre de lancement : `src/data/catalogue.ts`.
 - Domaines de pratique et leurs contenus : `src/data/domaines.ts`.
 - Questions du test et recommandations : `src/data/diagnostic.ts`.
 - Référencement : `src/lib/seo-data.ts` et `scripts/seo.mjs`.

@@ -1,35 +1,56 @@
-import type { FormuleId } from './catalogue'
+import type { ChantierId, DomaineSlug } from './catalogue'
+import { CHANTIERS } from './catalogue'
 
-export type BesoinId = 'relances' | 'dossiers' | 'accueil' | 'pilotage'
+export type BesoinId = 'ouverture' | 'suivi' | 'encaissement' | 'pilotage'
 export const BESOINS: { id: BesoinId; nom: string }[] = [
-  { id: 'relances', nom: 'Provisions et honoraires' },
-  { id: 'dossiers', nom: 'Pièces et conventions' },
-  { id: 'accueil', nom: 'Nouvelles demandes' },
-  { id: 'pilotage', nom: 'Temps et chiffres' },
+  { id: 'ouverture', nom: 'Ouverture de dossier' },
+  { id: 'suivi', nom: 'Suivi des dossiers' },
+  { id: 'encaissement', nom: 'Encaissement et facturation' },
+  { id: 'pilotage', nom: 'Pilotage du cabinet' },
 ]
 export type Question = { id: string; besoin: BesoinId; texte: string; reponses: [string, string, string] }
 export const QUESTIONS: Question[] = [
-  { id: 'q1', besoin: 'relances', texte: 'Comment suivez-vous les provisions sur honoraires échues ?', reponses: ['Rappels systématiques', 'Au cas par cas', 'Souvent trop tard'] },
-  { id: 'q2', besoin: 'relances', texte: 'Les honoraires impayés sont-ils relancés à intervalles réguliers ?', reponses: ['Oui, automatiquement', 'Avec un rappel manuel', 'Pas toujours'] },
-  { id: 'q3', besoin: 'dossiers', texte: 'Comment suivez-vous les pièces manquantes dans vos dossiers ?', reponses: ['Liste et relances suivies', 'Suivi dans plusieurs outils', 'Cela dépend de ma mémoire'] },
-  { id: 'q4', besoin: 'dossiers', texte: 'Les conventions d’honoraires sont-elles envoyées et suivies jusqu’à signature ?', reponses: ['Toujours', 'La plupart du temps', 'Pas systématiquement'] },
-  { id: 'q5', besoin: 'accueil', texte: 'Que se passe-t-il lorsqu’une nouvelle demande arrive pendant une audience ?', reponses: ['Réponse et rendez-vous organisés', 'Je réponds dès que possible', 'La demande peut attendre'] },
-  { id: 'q6', besoin: 'accueil', texte: 'L’accueil d’un nouveau client et la liste de ses premières pièces sont-ils standardisés ?', reponses: ['Oui, clairement', 'En partie', 'Non'] },
-  { id: 'q7', besoin: 'pilotage', texte: 'Le temps passé est-il saisi et prêt à être facturé sans reprise ?', reponses: ['Oui, régulièrement', 'Parfois en retard', 'Difficilement'] },
-  { id: 'q8', besoin: 'pilotage', texte: 'Avez-vous une vue à jour des provisions dues, pièces manquantes et conventions signées ?', reponses: ['Oui, en un endroit', 'En recoupant plusieurs listes', 'Non'] },
+  { id: 'q1', besoin: 'ouverture', texte: 'Comment vérifiez-vous les conflits d’intérêts avant un premier rendez-vous ?', reponses: ['Contrôle tracé avant le rendez-vous', 'Vérification manuelle selon les dossiers', 'Contrôle difficile à systématiser'] },
+  { id: 'q2', besoin: 'ouverture', texte: 'Comment suivez-vous les premières pièces et formalités d’un nouveau dossier ?', reponses: ['Parcours établi et suivi', 'Liste partagée mais suivi manuel', 'Les étapes varient et sont parfois oubliées'] },
+  { id: 'q3', besoin: 'suivi', texte: 'Comment suivez-vous les pièces manquantes dans vos dossiers ?', reponses: ['Liste et relances suivies', 'Suivi dans plusieurs outils', 'Cela dépend de ma mémoire'] },
+  { id: 'q4', besoin: 'suivi', texte: 'Comment informez-vous les clients des étapes administratives de leur dossier ?', reponses: ['Messages préparés et suivis', 'Réponse au cas par cas', 'Les demandes peuvent rester sans réponse'] },
+  { id: 'q5', besoin: 'encaissement', texte: 'Comment suivez-vous les honoraires et provisions à encaisser ?', reponses: ['Échéances et règlements suivis', 'Rappels manuels ponctuels', 'Des sommes ou relances échappent au suivi'] },
+  { id: 'q6', besoin: 'encaissement', texte: 'Comment préparez-vous la facturation du temps passé ?', reponses: ['Temps saisi et facturation préparée', 'Reprise nécessaire en fin de période', 'Le temps est souvent difficile à consolider'] },
+  { id: 'q7', besoin: 'pilotage', texte: 'Avez-vous une vue à jour de l’activité et des chiffres du cabinet ?', reponses: ['Indicateurs disponibles au même endroit', 'Plusieurs sources à rapprocher', 'Pas de vue à jour'] },
+  { id: 'q8', besoin: 'pilotage', texte: 'Comment suivez-vous la clôture des dossiers et leur archivage ?', reponses: ['Étapes de clôture tracées', 'Vérifications manuelles', 'Des clôtures restent en attente'] },
 ]
 export type Scores = Record<BesoinId, number>
 export function scoresParBesoin(reponses: number[]): Scores {
-  const s: Scores = { relances: 0, dossiers: 0, accueil: 0, pilotage: 0 }
+  const s: Scores = { ouverture: 0, suivi: 0, encaissement: 0, pilotage: 0 }
   QUESTIONS.forEach((q, i) => { s[q.besoin] += reponses[i] ?? 0 })
   return s
 }
 export function deuxPremiers(scores: Scores) {
   return BESOINS.map((b, i) => ({ b, i })).sort((a, b) => scores[b.b.id] - scores[a.b.id] || a.i - b.i).slice(0, 2).map((x) => x.b)
 }
-export function formuleConseillee(s: Scores): FormuleId | null {
-  if (s.accueil >= 3 || s.pilotage >= 3 || (s.dossiers >= 3 && s.relances >= 3)) return 'sur-mesure'
-  if (s.accueil >= 2 || s.pilotage >= 2) return 'cabinet-plus'
-  if (s.relances >= 2 || s.dossiers >= 2) return 'cabinet'
-  return null
+
+const CHANTIERS_PAR_BESOIN: Record<BesoinId, ChantierId[]> = {
+  ouverture: ['ouverture', 'lcb-ft'],
+  suivi: ['pieces', 'information', 'echeances'],
+  encaissement: ['facturation', 'aide-juridictionnelle'],
+  pilotage: ['pilotage', 'cloture'],
+}
+export function chantiersConseilles(scores: Scores, domaine?: DomaineSlug): ChantierId[] {
+  const besoins = BESOINS.map((besoin, index) => ({ besoin, index, score: scores[besoin.id] }))
+    .sort((a, b) => b.score - a.score || a.index - b.index)
+  if (besoins[0].score < 2) return []
+
+  const autorise = (id: ChantierId) => {
+    if (!domaine || (id !== 'lcb-ft' && id !== 'aide-juridictionnelle')) return true
+    return CHANTIERS.find((chantier) => chantier.id === id)?.domaines.includes(domaine) ?? false
+  }
+  const selection: ChantierId[] = []
+  for (const { besoin, score } of besoins) {
+    if (score < 2) continue
+    for (const chantier of CHANTIERS_PAR_BESOIN[besoin.id]) {
+      if (autorise(chantier) && !selection.includes(chantier)) selection.push(chantier)
+      if (selection.length === 3) return selection
+    }
+  }
+  return selection
 }

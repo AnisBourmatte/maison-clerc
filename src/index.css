@@ -114,7 +114,7 @@
 .js .page-enter { animation: page-enter 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
 
 /* Ancres (#t-…) : le titre visé reste sous le menu fixe, pas dessous */
-[id^='t-'] { scroll-margin-top: calc(var(--header-height) + 1.5rem); }
+[id^='t-'], [id^='chantier-'] { scroll-margin-top: calc(var(--header-height) + 1.5rem); }
 
 /* Frise de relance */
 .step-dot { transition: background-color .4s ease, border-color .4s ease, color .4s ease; }

@@ -31,5 +31,5 @@ export async function render(url: string): Promise<string> {
   return new Response(prelude).text()
 }
 
-// Données lues par scripts/seo.mjs (catalogue des formules pour les données structurées)
-export { FORMULES, OFFRE_LANCEMENT } from '@/data/catalogue'
+// Données lues par scripts/seo.mjs pour les offres structurées des chantiers.
+export { CHANTIERS, REPERES_PRIX, OFFRE_LANCEMENT } from '@/data/catalogue'

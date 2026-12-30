@@ -2,12 +2,12 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, RotateCcw } from 'lucide-react'
 import { BookButton, PageHero } from '@/components/site/blocks'
-import { lienFormule } from '@/components/site/Formules'
+import { ChantiersGrid, ReperesPrix } from '@/components/site/Chantiers'
 
 import { TestForm } from '@/components/site/forms'
 import { Button } from '@/components/ui/button'
-import { formuleById } from '@/data/catalogue'
-import { BESOINS, QUESTIONS, deuxPremiers, formuleConseillee, scoresParBesoin, type BesoinId } from '@/data/diagnostic'
+import { lienChantier } from '@/data/catalogue'
+import { BESOINS, QUESTIONS, chantiersConseilles, deuxPremiers, scoresParBesoin, type BesoinId } from '@/data/diagnostic'
 import { METIERS, domaineByMetier } from '@/data/domaines'
 import { cn } from '@/lib/utils'
 
@@ -121,10 +121,8 @@ function Question({
 function Resultat({ activite, reponses, onRecommencer }: { activite: string; reponses: number[]; onRecommencer: () => void }) {
   const domaine = domaineByMetier(activite)
   const scores = scoresParBesoin(reponses)
-  const [b1, b2] = deuxPremiers(scores)
-  // Certains domaines peuvent conseiller une formule particulière.
-  const formuleId = domaine?.test?.formule ?? formuleConseillee(scores)
-  const formule = formuleById(formuleId)
+  const chantiers = chantiersConseilles(scores, domaine?.slug)
+  const [besoin1, besoin2] = deuxPremiers(scores)
   const titre = useRef<HTMLHeadingElement>(null)
   useEffect(() => titre.current?.focus(), [])
   const details = Object.fromEntries(
@@ -140,38 +138,30 @@ function Resultat({ activite, reponses, onRecommencer }: { activite: string; rep
       <div className="survol-carte overflow-hidden rounded-[2px] border border-line bg-papier shadow-soft">
         <div className="bg-bordeaux px-6 py-4 text-ivoire md:px-8">
           <p className="eyebrow eyebrow-dark">Votre résultat</p>
-          <p className="mt-1 font-display text-3xl">La formule qui correspond à vos priorités</p>
+          <p className="mt-1 font-display text-3xl">Vos chantiers prioritaires</p>
         </div>
         <div className="relative bg-ivoire p-6 text-encre md:p-8">
-          {formule ? (
+          {chantiers.length ? (
             <>
-              <p className="eyebrow eyebrow-dark">Formule conseillée</p>
-              <p className="mt-2 font-display text-[36px] font-extrabold leading-none tracking-[-0.04em]">{formule.nom}</p>
-              <p className="mt-3 text-[15px] leading-relaxed text-muted">{formule.promesse}</p>
-              <p className="mt-1 text-muted">
-                {formule.prix} · {formule.sousPrix}
+              <p className="mb-5 text-[15px] leading-relaxed text-muted">
+                Vos besoins principaux : <strong>{nomBesoin(besoin1.id, activite)}</strong> et{' '}
+                <strong>{nomBesoin(besoin2.id, activite)}</strong>.
               </p>
-              <p className="mt-5 text-[15px] leading-relaxed text-encre">
-                Vos deux besoins principaux : <strong>{nomBesoin(b1.id, activite)}</strong> et <strong>{nomBesoin(b2.id, activite)}</strong>
-                .
-              </p>
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                <Button asChild>
-                  <Link to={lienFormule(formule.id, activite)}>
-                    {formule.cta} <ArrowRight aria-hidden />
-                  </Link>
-                </Button>
-                {!domaine?.test?.formule && (
-                  <Button asChild variant="outline-dark">
-                    <Link to="/offres">Comparer les formules</Link>
-                  </Button>
-                )}
+              <ChantiersGrid ids={chantiers} compact colonnes={1} />
+              <div className="mt-6">
+                <ReperesPrix compact />
               </div>
+              <Button asChild className="mt-6">
+                <Link to={lienChantier(chantiers[0], activite)}>
+                  Demander une étude offerte <ArrowRight aria-hidden />
+                </Link>
+              </Button>
             </>
           ) : (
             <>
-              <p className="text-lg font-medium">
-                Vous êtes déjà bien organisé. Un appel de 30 minutes peut quand même faire ressortir une piste.
+              <p className="text-lg font-medium">Votre cabinet est déjà bien organisé.</p>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted">
+                Une étude offerte peut néanmoins faire ressortir une piste d’amélioration.
               </p>
               <BookButton size="md" className="mt-5" />
             </>
@@ -193,7 +183,7 @@ function Resultat({ activite, reponses, onRecommencer }: { activite: string; rep
         <h3>Recevoir mon résultat et être rappelé</h3>
         <p className="mt-1 text-[15px] text-muted">Facultatif. Vos réponses sont jointes à votre demande.</p>
         <div className="mt-6">
-          <TestForm formuleId={formuleId} metier={activite} details={{ activite, reponses: details, scores }} />
+          <TestForm chantiers={chantiers} metier={activite} details={{ activite, reponses: details, scores }} />
         </div>
       </div>
 
@@ -223,8 +213,8 @@ export default function Test() {
     <>
       <PageHero
         eyebrow="Test · 9 questions, 2 minutes"
-        title="Quelle formule"
-        accent="pour vous ?"
+        title="Quels chantiers"
+        accent="pour votre cabinet ?"
         subtitle="9 questions, environ 2 minutes. Le résultat s’affiche tout de suite, sans e-mail."
       />
       <section className="section section-light" aria-live="off">

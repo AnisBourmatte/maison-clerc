@@ -118,35 +118,39 @@ export function Cgv() {
       </Bloc>
       <Bloc title="2. Prestations et commande">
         <p>
-          Les prestations sont définies dans une proposition commerciale acceptée par le cabinet. Cabinet comprend les relances des
-          provisions et honoraires, le suivi des pièces et conventions, l’accueil administratif des nouveaux clients et les rappels par SMS.
-          Cabinet+ comprend ces éléments ainsi que l’accueil des premières demandes, le suivi du temps et la préparation des factures, un
-          rapport du lundi, des publications préparées et un point mensuel. Les prestations Sur mesure font l’objet d’une étude et d’un
-          devis spécifiques.
+          L’offre est exclusivement sur mesure. Le cabinet bénéficie d’une étude offerte de son fonctionnement et de ses besoins. Maison
+          Clerc lui adresse sous 48 heures une proposition chiffrée précisant le périmètre, le prix ferme et les délais de chaque chantier.
+          La commande est formée après acceptation de la proposition par le cabinet.
         </p>
         <p>
-          La méthode prévoit un appel de 30 minutes, une étude offerte de 1 h 30, une proposition chiffrée sous 48 heures et une mise en
-          service en deux semaines, dont une semaine de test avant tout envoi.
+          La prestation comprend la mise en place, facturée au forfait par chantier, puis un accompagnement mensuel selon les éléments
+          retenus dans la proposition. Les chantiers sont choisis et combinés selon les besoins du cabinet.
         </p>
       </Bloc>
       <Bloc title="3. Prix et paiement">
         <p>
-          Cabinet est facturé 190 € HT par mois et 1 490 € HT de mise en service. Cabinet+ est facturé 390 € HT par mois et 2 490 € HT de
-          mise en service. Le Sur mesure est facturé selon la proposition acceptée. Les SMS sont refacturés à prix coûtant. Les conditions
-          de facturation et d’échéance figurent sur la proposition ou la facture.
+          Les prix applicables sont ceux indiqués dans la proposition acceptée. La mise en place de chaque chantier est facturée au forfait
+          et payée selon l’échéancier défini dans cette proposition. L’accompagnement est facturé mensuellement selon le prix convenu. Toute
+          prestation supplémentaire fait l’objet d’un accord préalable et d’une proposition chiffrée.
+        </p>
+        <p>
+          L’offre de lancement est réservée à trois cabinets pilotes : une réduction de 50 % s’applique à la mise en place du premier
+          chantier, en contrepartie d’un retour d’expérience chiffré à trois mois.
         </p>
       </Bloc>
       <Bloc title="4. Durée et résiliation">
         <p>
-          Le contrat est conclu pour une durée initiale de trois mois. À l’issue de cette période, il peut être résilié chaque mois selon
-          les modalités précisées dans la proposition acceptée.
+          L’accompagnement mensuel est conclu avec un engagement initial de trois mois. À l’issue de cette période, il peut être résilié
+          chaque mois selon les modalités précisées dans la proposition acceptée. Les modalités de fin ou de suspension des chantiers en
+          cours sont celles convenues dans cette proposition.
         </p>
       </Bloc>
       <Bloc title="5. Obligations et validation">
         <p>
-          Le cabinet définit les règles, valide les textes et demeure responsable des décisions juridiques et des communications envoyées en
-          son nom. Les messages partent depuis l’adresse du cabinet. Les automatismes cessent dès paiement, signature ou réception, ne
-          répètent pas un même envoi et déclenchent une alerte en cas de panne.
+          Maison Clerc fournit un outil d’automatisation administrative selon le périmètre convenu ; il ne fournit pas de conseil juridique
+          et ne se substitue pas à l’avocat. Le cabinet définit les règles, valide les textes et paramètres avant mise en service, et
+          demeure responsable des décisions juridiques et des communications envoyées en son nom. Les automatismes cessent dès paiement,
+          signature ou réception, ne répètent pas un même envoi et déclenchent une alerte en cas de panne.
         </p>
       </Bloc>
       <Bloc title="6. Confidentialité et données personnelles">
@@ -159,8 +163,9 @@ export function Cgv() {
       </Bloc>
       <Bloc title="7. Responsabilité">
         <p>
-          Maison Clerc réalise les prestations selon le périmètre et les règles convenus. Le cabinet vérifie les contenus et paramètres
-          avant leur mise en service et conserve la maîtrise des décisions et actes relevant de son exercice professionnel. Les prestations
+          Le cabinet conserve la décision concernant les conflits d’intérêts, la vigilance anti-blanchiment et les échéances. Aucun calcul
+          automatique de délai de procédure n’est effectué et Maison Clerc n’a pas accès au RPVA. Le cabinet contrôle les contenus et
+          paramètres avant mise en service et reste responsable des actes et choix relevant de son exercice professionnel. Les prestations
           ne garantissent ni encaissement, ni résultat juridique, ni résultat d’une procédure.
         </p>
       </Bloc>

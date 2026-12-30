@@ -14,7 +14,7 @@ export type Demande = {
   telephone?: string
   message?: string
   preference_contact?: 'appel' | 'email'
-  /** « Ce qui vous intéresse » : id de formule (cabinet, cabinet-plus, sur-mesure), « lancement » ou « je-ne-sais-pas ». */
+  /** « Ce qui vous intéresse » : id d’un chantier, « lancement » ou « je-ne-sais-pas ». */
   service?: string
   consentement: boolean
   /** Données propres au formulaire, notamment les réponses du test. */

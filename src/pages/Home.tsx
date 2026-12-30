@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, Check, FileClock, FileText, MessageSquareText, Wallet } from 'lucide-react'
 import { BookButton, ExampleTag, FaqList, FinalCta, MethodSteps, SectionTitle, type Faq } from '@/components/site/blocks'
-import { FormulesGrid } from '@/components/site/Formules'
+import { ChantiersGrid, ReperesPrix, BandeauLancement } from '@/components/site/Chantiers'
 import { Reveal } from '@/components/site/Reveal'
 import { Sceau } from '@/components/site/Sceau'
 import { Button } from '@/components/ui/button'
 import { DOMAINES } from '@/data/domaines'
-import { REPONSE_PRIX } from '@/data/catalogue'
+import { CHANTIERS_PHARES, DEMARCHE, REPONSE_PRIX } from '@/data/catalogue'
 
 const AUTOMATISATIONS = [
   {
@@ -30,6 +30,15 @@ const GARANTIES = [
 ]
 const FAQ: Faq[] = [
   { q: 'Combien coûte Maison Clerc ?', a: REPONSE_PRIX },
+  {
+    q: 'Peut-on commencer par un seul chantier ?',
+    a: 'Oui. La proposition peut porter sur un seul chantier, puis être complétée selon vos priorités.',
+  },
+  {
+    q: 'Qui reste responsable des décisions ?',
+    a: 'Les décisions, notamment en matière de conflits d’intérêts, de vigilance anti-blanchiment et d’échéances, restent à l’avocat.',
+  },
+  { q: 'Avez-vous accès au RPVA ?', a: 'Non. Maison Clerc n’accède pas au RPVA et ne calcule aucun délai de procédure.' },
   {
     q: 'Dois-je changer mes outils ?',
     a: 'Non. La mise en place s’appuie sur les outils déjà utilisés par le cabinet, lorsque leur fonctionnement le permet.',
@@ -66,8 +75,8 @@ export default function Home() {
               Vos dossiers avancent.<span className="block accent">Même pendant l’audience.</span>
             </h1>
             <p className="lead mt-7 max-w-2xl">
-              Maison Clerc automatise, sur mesure, le travail administratif des cabinets d’avocats : provisions et honoraires relancés,
-              pièces réclamées, conventions envoyées, premières demandes traitées. En service en 2 semaines, sans changer vos outils.
+              Ouverture des dossiers, collecte des pièces, information des clients, facturation et encaissement : une organisation sur
+              mesure, sur devis.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <BookButton variant="white" />
@@ -83,9 +92,9 @@ export default function Home() {
         <div className="border-t border-white/15">
           <ul className="container grid gap-8 py-10 sm:grid-cols-3 md:py-12">
             {[
-              { n: 'I.', t: 'Étude offerte', d: 'Une heure et demie pour repérer ce qui prend du temps au cabinet.' },
-              { n: 'II.', t: 'En service en 2 semaines', d: 'Dont une semaine de test avant tout envoi à vos clients.' },
-              { n: 'III.', t: 'Secret professionnel', d: 'Aucune IA sur le contenu des dossiers, hébergement dans l’Union européenne.' },
+              { n: 'I.', t: 'Étude offerte', d: 'Une heure trente pour identifier les chantiers utiles.' },
+              { n: 'II.', t: 'Prix ferme sous 48 h', d: 'Une proposition chiffrée, sans engagement.' },
+              { n: 'III.', t: 'Secret professionnel', d: 'Un cadre conçu pour protéger la confidentialité du cabinet.' },
             ].map((x) => (
               <li key={x.n} className="flex gap-5">
                 <p className="numero shrink-0">{x.n}</p>
@@ -130,100 +139,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="section section-alt" aria-labelledby="t-automatiser">
-        <div className="container">
-          <SectionTitle
-            id="t-automatiser"
-            eyebrow="Ce que Maison Clerc prend en charge"
-            title="Les suivis administratifs"
-            accent="qui font avancer le dossier."
-          />
-          <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
-            <div className="grid gap-x-8 md:grid-cols-2 lg:grid-cols-1">
-              {AUTOMATISATIONS.map(({ Icon, title, text }, i) => (
-                <Reveal key={title} delay={i * 50} className="flex gap-4 border-t border-line py-5">
-                  <Icon className="mt-1 size-5 shrink-0 text-bordeaux" strokeWidth={1.25} aria-hidden />
-                  <div>
-                    <h3>{title}</h3>
-                    <p className="mt-2 text-[15px] leading-relaxed text-muted">{text}</p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-            {/* Survol sur l'élément interne : .reveal impose sa propre transformation et annulerait l'élévation. */}
-            <Reveal>
-              <div className="survol-carte border border-line bg-papier p-5 shadow-soft md:p-7">
-                <div className="flex flex-wrap items-start justify-between gap-4">
-                  <div>
-                    <p className="eyebrow">Un exemple de suivi</p>
-                    <h3 className="mt-4 font-display text-3xl font-medium">Une provision demandée lundi.</h3>
-                  </div>
-                  <ExampleTag />
-                </div>
-                <ol className="relative mt-7 space-y-0 border-l border-line pl-6">
-                  {FRISE.map((x, i) => (
-                    <li key={x.date} className="relative pb-6 last:pb-0">
-                      <span
-                        className="absolute -left-[31px] top-1 grid size-3 place-items-center rounded-full border border-bordeaux bg-papier"
-                        aria-hidden
-                      />
-                      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-bordeaux">{x.date}</p>
-                      <p className="mt-1 font-display text-xl">{x.texte}</p>
-                      <p className={`mt-1 text-[15px] leading-relaxed ${i === FRISE.length - 1 ? 'text-signe' : 'text-muted'}`}>{x.etat}</p>
-                    </li>
-                  ))}
-                </ol>
-                <p className="mt-6 border-t border-line pt-4 text-sm leading-relaxed text-muted">
-                  Exemple de séquence : les règles et le calendrier sont définis et validés avec le cabinet.
-                </p>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-      <section className="section section-light" aria-labelledby="t-offres">
-        <div className="container">
-          <SectionTitle id="t-offres" eyebrow="Des formules claires" title="La bonne mesure" accent="pour votre cabinet." />
-          <FormulesGrid />
-          <div className="mt-8 text-center">
-            <Link className="group text-sm font-semibold text-bordeaux underline-offset-4 hover:underline" to="/offres">
-              Comparer les trois formules <ArrowRight className="fleche inline size-4" strokeWidth={1.5} aria-hidden />
-            </Link>
-          </div>
-        </div>
-      </section>
-      <section className="section section-dark" aria-labelledby="t-domaines">
-        <div className="container">
-          <SectionTitle id="t-domaines" eyebrow="Domaines de pratique" title="Une organisation adaptée" accent="à votre exercice." dark />
-          <ol className="border-y border-white/15">
-            {DOMAINES.map((d, i) => (
-              <li key={d.slug} className="border-b border-white/15 last:border-b-0">
-                <Link
-                  to={`/domaines/${d.slug}`}
-                  className="group flex min-h-20 items-center gap-5 px-3 py-4 transition-colors duration-200 hover:bg-bordeaux/20 sm:gap-8 sm:px-5"
-                >
-                  <span className="numero w-12 shrink-0 text-3xl">{['I.', 'II.', 'III.', 'IV.', 'V.', 'VI.'][i]}</span>
-                  <span className="grid flex-1 gap-1 md:grid-cols-[minmax(12rem,0.8fr)_1.2fr] md:items-center md:gap-8">
-                    <span className="font-display text-2xl font-semibold text-ivoire">{d.nom}</span>
-                    <span className="text-[15px] leading-relaxed text-muted-dark">{d.carte}</span>
-                  </span>
-                  <ArrowRight
-                    className="size-5 shrink-0 text-bordeaux-soft transition-transform duration-200 group-hover:translate-x-1"
-                    strokeWidth={1.5}
-                    aria-hidden
-                  />
-                </Link>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-      <section className="section section-light" aria-labelledby="t-methode">
-        <div className="container">
-          <SectionTitle id="t-methode" eyebrow="La méthode" title="Quatre étapes," accent="un cadre clair." />
-          <MethodSteps />
-        </div>
-      </section>
       <section className="section section-alt" aria-labelledby="t-garanties">
         <div className="container grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
@@ -262,28 +177,113 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="section section-light" aria-labelledby="t-lancement">
+      <section className="section section-light" aria-labelledby="t-automatiser">
         <div className="container">
-          <div className="relative mx-auto max-w-5xl">
-            <div className="absolute inset-3 translate-x-3 translate-y-3 border border-bordeaux" aria-hidden />
-            <div className="survol-carte relative border border-line bg-papier px-6 py-10 md:px-12 md:py-14">
-              <p className="eyebrow">Offre de lancement · 3 places</p>
-              <h2 id="t-lancement" className="mt-4">
-                La mise en service Cabinet à <span className="accent">690 € HT.</span>
-              </h2>
-              <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-muted">
-                Au lieu de 1 490 € HT, en échange d’un retour d’expérience chiffré au bout de 3 mois.
-              </p>
-              <Button asChild size="lg" variant="primary" className="mt-7">
-                <Link to="/contact?formule=cabinet">
-                  Parler de l’offre <ArrowRight className="size-4" strokeWidth={1.5} />
-                </Link>
-              </Button>
+          <SectionTitle
+            id="t-automatiser"
+            eyebrow="Ce que Maison Clerc prend en charge"
+            title="Les suivis administratifs"
+            accent="qui font avancer le dossier."
+          />
+          <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
+            <div className="grid gap-x-8 md:grid-cols-2 lg:grid-cols-1">
+              {AUTOMATISATIONS.map(({ Icon, title, text }, i) => (
+                <Reveal key={title} delay={i * 50} className="flex gap-4 border-t border-line py-5">
+                  <Icon className="mt-1 size-5 shrink-0 text-bordeaux" strokeWidth={1.25} aria-hidden />
+                  <div>
+                    <h3>{title}</h3>
+                    <p className="mt-2 text-[15px] leading-relaxed text-muted">{text}</p>
+                  </div>
+                </Reveal>
+              ))}
             </div>
+            <Reveal>
+              <div className="survol-carte border border-line bg-papier p-5 shadow-soft md:p-7">
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div>
+                    <p className="eyebrow">Un exemple de suivi</p>
+                    <h3 className="mt-4 font-display text-3xl font-medium">Une provision demandée lundi.</h3>
+                  </div>
+                  <ExampleTag />
+                </div>
+                <ol className="relative mt-7 space-y-0 border-l border-line pl-6">
+                  {FRISE.map((x, i) => (
+                    <li key={x.date} className="relative pb-6 last:pb-0">
+                      <span
+                        className="absolute -left-[31px] top-1 grid size-3 place-items-center rounded-full border border-bordeaux bg-papier"
+                        aria-hidden
+                      />
+                      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-bordeaux">{x.date}</p>
+                      <p className="mt-1 font-display text-xl">{x.texte}</p>
+                      <p className={`mt-1 text-[15px] leading-relaxed ${i === FRISE.length - 1 ? 'text-signe' : 'text-muted'}`}>{x.etat}</p>
+                    </li>
+                  ))}
+                </ol>
+                <p className="mt-6 border-t border-line pt-4 text-sm leading-relaxed text-muted">
+                  Exemple de séquence : les règles et le calendrier sont définis et validés avec le cabinet.
+                </p>
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>
-      <section className="section section-alt" aria-labelledby="t-faq">
+      <section className="section section-alt" aria-labelledby="t-chantiers">
+        <div className="container">
+          <SectionTitle id="t-chantiers" eyebrow="Des solutions combinables" title="Ce que nous mettons" accent="en place." />
+          <ChantiersGrid ids={CHANTIERS_PHARES} compact />
+          <div className="mt-8 text-center">
+            <Link className="group font-semibold text-bordeaux underline-offset-4 hover:underline" to="/offres">
+              Voir les 9 chantiers <ArrowRight className="fleche inline size-4" strokeWidth={1.5} aria-hidden />
+            </Link>
+          </div>
+        </div>
+      </section>
+      <section className="section section-light" aria-labelledby="t-prix">
+        <div className="container">
+          <SectionTitle id="t-prix" eyebrow="Repères de prix" title="Une proposition chiffrée" accent="pour votre cabinet." />
+          <ReperesPrix />
+        </div>
+      </section>
+      <section className="section section-dark" aria-labelledby="t-domaines">
+        <div className="container">
+          <SectionTitle id="t-domaines" eyebrow="Domaines de pratique" title="Une organisation adaptée" accent="à votre exercice." dark />
+          <ol className="border-y border-white/15">
+            {DOMAINES.map((d, i) => (
+              <li key={d.slug} className="border-b border-white/15 last:border-b-0">
+                <Link
+                  to={`/domaines/${d.slug}`}
+                  className="group flex min-h-20 items-center gap-5 px-3 py-4 transition-colors duration-200 hover:bg-bordeaux/20 sm:gap-8 sm:px-5"
+                >
+                  <span className="numero w-12 shrink-0 text-3xl">{['I.', 'II.', 'III.', 'IV.', 'V.', 'VI.'][i]}</span>
+                  <span className="grid flex-1 gap-1 md:grid-cols-[minmax(12rem,0.8fr)_1.2fr] md:items-center md:gap-8">
+                    <span className="font-display text-2xl font-semibold text-ivoire">{d.nom}</span>
+                    <span className="text-[15px] leading-relaxed text-muted-dark">{d.carte}</span>
+                  </span>
+                  <ArrowRight
+                    className="size-5 shrink-0 text-bordeaux-soft transition-transform duration-200 group-hover:translate-x-1"
+                    strokeWidth={1.5}
+                    aria-hidden
+                  />
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+      <section className="section section-light" aria-labelledby="t-methode">
+        <div className="container">
+          <SectionTitle id="t-methode" eyebrow="La méthode" title="Quatre étapes," accent="un cadre clair." />
+          <MethodSteps steps={DEMARCHE} />
+        </div>
+      </section>
+
+      <section className="section section-alt" aria-labelledby="t-lancement">
+        <div className="container">
+          <SectionTitle id="t-lancement" eyebrow="Offre de lancement" title="Trois cabinets" accent="pilotes." />
+          <BandeauLancement />
+        </div>
+      </section>
+      <section className="section section-light" aria-labelledby="t-faq">
         <div className="container grid gap-8 lg:grid-cols-[1fr_1.6fr]">
           <h2 id="t-faq">
             Questions <span className="accent">fréquentes.</span>

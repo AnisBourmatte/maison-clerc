@@ -6,7 +6,7 @@ import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 const root = path.resolve(import.meta.dirname, '..')
-const { render, FORMULES, OFFRE_LANCEMENT } = await import(pathToFileURL(path.join(root, 'dist-ssr/entry-server.js')).href)
+const { render, CHANTIERS, REPERES_PRIX, OFFRE_LANCEMENT } = await import(pathToFileURL(path.join(root, 'dist-ssr/entry-server.js')).href)
 const dist = path.join(root, 'dist')
 const src = fs.readFileSync(path.join(root, 'src/lib/seo-data.ts'), 'utf8')
 const site = fs.readFileSync(path.join(root, 'src/lib/site.ts'), 'utf8')
@@ -38,39 +38,72 @@ const schema = {
   priceRange: '€€',
   serviceType: ['Suivi des provisions et honoraires', 'Suivi des pièces et conventions', 'Automatisation administrative pour cabinets d’avocats'],
   makesOffer: [
-    ...FORMULES.filter((f) => f.mensuelHT != null).map((f) => ({
-      '@type': 'Offer', name: `Formule ${f.nom}`, url: SITE_URL + '/offres',
-      priceSpecification: { '@type': 'UnitPriceSpecification', price: f.miseEnServiceHT, priceCurrency: 'EUR', valueAddedTaxIncluded: false, description: `Mise en service, puis ${f.mensuelHT} € HT par mois` },
+    ...CHANTIERS.map((chantier) => ({
+      '@type': 'Offer',
+      name: chantier.nom,
+      url: SITE_URL + '/offres',
+      priceSpecification: {
+        '@type': 'PriceSpecification',
+        minPrice: REPERES_PRIX.miseEnPlace.minHT,
+        maxPrice: REPERES_PRIX.miseEnPlace.maxHT,
+        priceCurrency: 'EUR',
+        valueAddedTaxIncluded: false,
+        description: 'Forfait de mise en place par chantier, sur devis.',
+      },
     })),
-    { '@type': 'Offer', name: 'Offre de lancement', url: SITE_URL + '/offres', priceSpecification: { '@type': 'UnitPriceSpecification', price: OFFRE_LANCEMENT.miseEnServiceHT, priceCurrency: 'EUR', valueAddedTaxIncluded: false, description: `Mise en service de la formule Cabinet (${OFFRE_LANCEMENT.places} places), puis ${OFFRE_LANCEMENT.mensuel}` } },
+    {
+      '@type': 'Offer',
+      name: 'Offre de lancement',
+      description: `${OFFRE_LANCEMENT.titre} : ${OFFRE_LANCEMENT.texte}, contre ${OFFRE_LANCEMENT.contrepartie}.`,
+      url: SITE_URL + '/offres',
+      priceSpecification: {
+        '@type': 'PriceSpecification',
+        minPrice: REPERES_PRIX.miseEnPlace.minHT * (1 - OFFRE_LANCEMENT.remise / 100),
+        maxPrice: REPERES_PRIX.miseEnPlace.maxHT * (1 - OFFRE_LANCEMENT.remise / 100),
+        priceCurrency: 'EUR',
+        valueAddedTaxIncluded: false,
+      },
+    },
   ],
 }
 
-// /offres : catalogue des 3 formules (OfferCatalog), lu depuis src/data/catalogue.ts via le build serveur
-if (FORMULES?.length !== 3) throw new Error(`catalogue.ts : ${FORMULES?.length} formules lues, 3 attendues`)
+// /offres : catalogue des chantiers sur devis, lu depuis src/data/catalogue.ts via le build serveur.
+if (CHANTIERS?.length !== 9) throw new Error(`catalogue.ts : ${CHANTIERS?.length} chantiers lus, 9 attendus`)
 const offerCatalog = {
   '@context': 'https://schema.org',
   '@type': 'OfferCatalog',
-  name: 'Offres Maison Clerc',
+  name: 'Chantiers Maison Clerc',
   url: SITE_URL + '/offres',
-  itemListElement: FORMULES.map((f) => ({
-    '@type': 'Offer',
-    name: `Formule ${f.nom}`,
-    description: f.mensuelHT != null ? f.promesse : `${f.promesse} Sur devis.`,
-    url: SITE_URL + '/offres',
-    seller: { '@type': 'ProfessionalService', name: 'Maison Clerc', url: SITE_URL + '/' },
-    areaServed: { '@type': 'AdministrativeArea', name: 'Île-de-France' },
-    ...(f.mensuelHT != null
-      ? {
-          price: f.mensuelHT,
-          priceCurrency: 'EUR',
-          priceSpecification: [
-            { '@type': 'UnitPriceSpecification', name: 'Abonnement mensuel', price: f.mensuelHT, priceCurrency: 'EUR', valueAddedTaxIncluded: false, referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' } },
-            { '@type': 'PriceSpecification', name: 'Mise en service', price: f.miseEnServiceHT, priceCurrency: 'EUR', valueAddedTaxIncluded: false },
-          ],
-        }
-      : {}),
-  })),
+  itemListElement: [
+    ...CHANTIERS.map((chantier) => ({
+      '@type': 'Offer',
+      name: chantier.nom,
+      description: `${chantier.promesse} Sur devis.`,
+      url: SITE_URL + '/offres',
+      seller: { '@type': 'ProfessionalService', name: 'Maison Clerc', url: SITE_URL + '/' },
+      areaServed: { '@type': 'AdministrativeArea', name: 'Île-de-France' },
+      priceSpecification: {
+        '@type': 'PriceSpecification',
+        minPrice: REPERES_PRIX.miseEnPlace.minHT,
+        maxPrice: REPERES_PRIX.miseEnPlace.maxHT,
+        priceCurrency: 'EUR',
+        valueAddedTaxIncluded: false,
+      },
+    })),
+    {
+      '@type': 'Offer',
+      name: 'Offre de lancement',
+      description: `${OFFRE_LANCEMENT.titre} : ${OFFRE_LANCEMENT.texte}, contre ${OFFRE_LANCEMENT.contrepartie}.`,
+      url: SITE_URL + '/offres',
+      priceSpecification: {
+        '@type': 'PriceSpecification',
+        minPrice: REPERES_PRIX.miseEnPlace.minHT * (1 - OFFRE_LANCEMENT.remise / 100),
+        maxPrice: REPERES_PRIX.miseEnPlace.maxHT * (1 - OFFRE_LANCEMENT.remise / 100),
+        priceCurrency: 'EUR',
+        valueAddedTaxIncluded: false,
+      },
+    },
+  ],
 }
 
 function jsonLdFor(p) {

@@ -1,16 +1,10 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { CheckList, FaqList, FinalCta, MethodSteps, PageHero, SectionTitle, type Faq } from '@/components/site/blocks'
-import { FormulesGrid } from '@/components/site/Formules'
+import { BandeauLancement, ChantiersGrid, ReperesPrix } from '@/components/site/Chantiers'
 import { Reveal } from '@/components/site/Reveal'
-import { REPONSE_PRIX } from '@/data/catalogue'
+import { REPONSE_PRIX, DEMARCHE } from '@/data/catalogue'
 
-const ETAPES = [
-  { title: 'Appel de 30 minutes', text: 'Nous échangeons sur les priorités du cabinet.' },
-  { title: 'Étude offerte · 1 h 30', text: 'Nous identifions les tâches à automatiser et les limites à respecter.' },
-  { title: 'Proposition sous 48 h', text: 'Un périmètre et un prix précis, sans engagement.' },
-  { title: 'Mise en service en 2 semaines', text: 'Une semaine de test précède tout envoi aux clients.' },
-]
 const ENGAGEMENTS = [
   'Automatisations hébergées dans l’Union européenne, en France lorsque c’est possible.',
   'Contrat de sous-traitance RGPD (article 28) signé avec chaque cabinet.',
@@ -20,49 +14,57 @@ const ENGAGEMENTS = [
 const FAQ: Faq[] = [
   { q: 'Combien coûte Maison Clerc ?', a: REPONSE_PRIX },
   {
-    q: 'Dois-je changer de logiciel ?',
-    a: 'Non. La mise en place s’appuie sur les outils déjà utilisés par le cabinet, lorsque leur fonctionnement le permet.',
+    q: 'Peut-on commencer par un seul chantier ?',
+    a: 'Oui. La proposition peut porter sur un seul chantier, puis être complétée selon vos priorités.',
   },
   {
-    q: 'Qui envoie les messages aux clients ?',
-    a: 'Les messages partent au nom de l’avocat, depuis son adresse, avec des textes qu’il valide.',
+    q: 'Qui reste responsable des décisions ?',
+    a: 'Les décisions sur les conflits d’intérêts, la vigilance anti-blanchiment et les échéances restent à l’avocat.',
   },
   {
-    q: 'Les envois sont-ils contrôlés ?',
-    a: 'Oui. Une semaine de test précède tout envoi. Les règles et les messages sont validés par le cabinet, les doublons sont évités et l’automatisation s’arrête à la réception, la signature ou au paiement.',
+    q: 'Que se passe-t-il après la mise en place ?',
+    a: 'L’accompagnement mensuel comprend l’hébergement, la supervision, les corrections et évolutions, ainsi qu’un point chaque mois.',
   },
-  { q: 'Combien de temps dure l’engagement ?', a: 'Trois mois, puis l’abonnement est résiliable chaque mois.' },
+  { q: 'Avez-vous accès au RPVA ?', a: 'Non. Maison Clerc n’accède pas au RPVA et ne calcule aucun délai de procédure.' },
 ]
 export default function Offres() {
   return (
     <>
       <PageHero
-        eyebrow="Offres · prix hors taxes"
-        title="Des offres pensées"
-        accent="pour votre cabinet."
-        subtitle="Des formules pour automatiser les relances et le suivi administratif, sans changer vos outils."
-      />
-      <section className="section section-light" aria-label="Nos formules">
+        eyebrow="Offres · sur mesure"
+        title="Sur mesure,"
+        accent="sur devis."
+        subtitle="Des chantiers combinés selon les priorités de votre cabinet. L’étude est offerte et la proposition chiffrée vous parvient sous 48 h."
+      >
+        <Link to="/test" className="group inline-flex items-center gap-2 font-semibold text-bordeaux">
+          Faire le test en 2 minutes <ArrowRight className="fleche size-4" aria-hidden />
+        </Link>
+      </PageHero>
+      <section className="section section-light" aria-labelledby="t-demarche">
         <div className="container">
-          <FormulesGrid titre="h2" />
-          <Reveal className="mt-12 flex flex-col items-center gap-3 text-center sm:flex-row sm:justify-center">
-            <p className="text-lg font-semibold">Vous hésitez ?</p>
-            <Link
-              to="/test"
-              className="group inline-flex items-center gap-1.5 py-1 text-lg font-semibold text-bordeaux underline-offset-4 hover:underline"
-            >
-              Faites le test en 2 minutes <ArrowRight className="fleche size-4" strokeWidth={1.5} aria-hidden />
-            </Link>
-          </Reveal>
+          <SectionTitle id="t-demarche" eyebrow="La démarche" title="Quatre temps," accent="un cadre précis." />
+          <MethodSteps steps={DEMARCHE} />
         </div>
       </section>
-      <section className="section section-alt" aria-labelledby="t-etapes">
+      <section className="section section-alt" aria-labelledby="t-chantiers">
         <div className="container">
-          <SectionTitle id="t-etapes" eyebrow="La suite, en quatre temps" title="Une mise en place" accent="sans détour." />
-          <MethodSteps steps={ETAPES} />
+          <SectionTitle id="t-chantiers" eyebrow="À combiner selon vos besoins" title="Les neuf" accent="chantiers." />
+          <ChantiersGrid />
         </div>
       </section>
-      <section className="section section-bordeaux" aria-labelledby="t-engagements">
+      <section className="section section-light" aria-labelledby="t-prix">
+        <div className="container">
+          <SectionTitle id="t-prix" eyebrow="Repères de prix" title="Le prix ferme est" accent="défini sur devis." />
+          <ReperesPrix />
+        </div>
+      </section>
+      <section className="section section-alt" aria-labelledby="t-lancement">
+        <div className="container">
+          <SectionTitle id="t-lancement" eyebrow="Offre de lancement" title="Trois cabinets" accent="pilotes." />
+          <BandeauLancement />
+        </div>
+      </section>
+      <section className="section section-dark" aria-labelledby="t-engagements">
         <div className="container grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
           <Reveal>
             <h2 id="t-engagements">
@@ -70,7 +72,11 @@ export default function Offres() {
             </h2>
           </Reveal>
           <Reveal>
-            <CheckList className="grid gap-x-8 gap-y-4 space-y-0 md:grid-cols-2" items={ENGAGEMENTS} />
+            <CheckList dark className="grid gap-x-8 gap-y-4 space-y-0 md:grid-cols-2" items={ENGAGEMENTS} />
+            <p className="mt-6 text-[15px] leading-relaxed text-muted-dark">
+              Les conflits d’intérêts, l’analyse anti-blanchiment et les échéances restent sous la responsabilité de l’avocat. Aucun calcul
+              automatique de délai de procédure, aucun accès au RPVA.
+            </p>
           </Reveal>
         </div>
       </section>

@@ -9,11 +9,20 @@ import { TooltipProvider } from '@/components/ui/tooltip'
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
   useEffect(() => {
-    if (hash) {
-      document.querySelector(hash)?.scrollIntoView()
+    if (!hash) {
+      window.scrollTo(0, 0)
       return
     }
-    window.scrollTo(0, 0)
+    // La page visée peut encore se charger (import à la demande) : on attend que l'ancre existe, 2 s au plus.
+    let essais = 0
+    let raf = 0
+    const viser = () => {
+      const cible = document.getElementById(decodeURIComponent(hash.slice(1)))
+      if (cible) cible.scrollIntoView()
+      else if (essais++ < 120) raf = requestAnimationFrame(viser)
+    }
+    viser()
+    return () => cancelAnimationFrame(raf)
   }, [pathname, hash])
   return null
 }

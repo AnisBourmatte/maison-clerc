@@ -1,17 +1,16 @@
 import { Link, Navigate } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { BeforeAfter, BookButton, ExampleTag, FaqList, FinalCta, PageHero, SectionTitle } from '@/components/site/blocks'
-import { lienFormule } from '@/components/site/Formules'
+import { ChantiersGrid } from '@/components/site/Chantiers'
 import { Reveal } from '@/components/site/Reveal'
 import { Button } from '@/components/ui/button'
-import { OFFRE_LANCEMENT, formuleById } from '@/data/catalogue'
+import { chantierById, lienChantier } from '@/data/catalogue'
 import { DOMAINES, domaineBySlug } from '@/data/domaines'
 
 export default function Domaine({ slug }: { slug: string }) {
   const d = domaineBySlug(slug)
   if (!d) return <Navigate to="/" replace />
-  const f = formuleById(d.formule)
-  if (!f) return <Navigate to="/" replace />
+
   return (
     <>
       <PageHero
@@ -78,12 +77,11 @@ export default function Domaine({ slug }: { slug: string }) {
           <ExampleTag />
           <div className={`mt-6 grid gap-5 ${d.journees.length === 1 ? 'md:grid-cols-1' : 'md:grid-cols-2'}`}>
             {d.journees.map((x, i) => {
-              const formule = formuleById(x.formule)
               return (
                 <article key={x.situation} className="border-t border-line py-5">
                   <p className="numero">{['I.', 'II.', 'III.', 'IV.'][i]}</p>
                   <h3 className="mt-3">{x.situation}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-muted">{x.reponse ?? formule?.promesse}</p>
+                  <p className="mt-2 text-[15px] leading-relaxed text-muted">{x.reponse ?? chantierById(x.chantier)?.promesse}</p>
                 </article>
               )
             })}
@@ -105,41 +103,15 @@ export default function Domaine({ slug }: { slug: string }) {
           </div>
         </section>
       )}
-      <section className="section section-alt" aria-labelledby="t-formule">
+      <section className="section section-alt" aria-labelledby="t-chantiers-conseilles">
         <div className="container">
-          <div className="survol-carte overflow-hidden rounded-[2px] border border-line bg-papier shadow-soft">
-            <div className="bg-bordeaux px-6 py-4 text-ivoire md:px-9">
-              <p className="eyebrow eyebrow-dark">Formule conseillée</p>
-              <h2 id="t-formule" className="mt-1 text-[32px]">
-                {f.nom}
-              </h2>
-            </div>
-            <div className="grid gap-8 p-6 md:grid-cols-[1fr_1.2fr] md:p-9">
-              <div>
-                <p className="text-[15px] leading-relaxed text-muted">{f.promesse}</p>
-                <p className="mt-5 font-display text-3xl">{f.prix}</p>
-                <p className="mt-1 text-sm text-muted">{f.sousPrix}</p>
-                <Button asChild size="lg" className="mt-6">
-                  <Link to={lienFormule(f.id, d.metier)}>
-                    Parler de cette formule <ArrowRight className="size-4" strokeWidth={1.5} />
-                  </Link>
-                </Button>
-                {d.formule === OFFRE_LANCEMENT.formule && (
-                  <p className="mt-3 text-xs text-muted">Offre de lancement limitée à {OFFRE_LANCEMENT.places} places.</p>
-                )}
-              </div>
-              <div>
-                <h3>{d.formuleListe?.titre ?? f.titreListe}</h3>
-                <ul className="mt-4 divide-y divide-line">
-                  {(d.formuleListe?.items ?? f.inclus.map((x) => `${x.label ? `${x.label} : ` : ''}${x.texte}`)).map((x) => (
-                    <li key={x} className="py-3 text-sm leading-relaxed">
-                      {x}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
+          <SectionTitle id="t-chantiers-conseilles" eyebrow="Sur mesure" title="Chantiers" accent="conseillés." />
+          <ChantiersGrid ids={d.chantiers} compact />
+          <Button asChild size="lg" className="mt-7">
+            <Link to={lienChantier(d.chantiers[0], d.metier)}>
+              Demander une étude <ArrowRight className="size-4" strokeWidth={1.5} aria-hidden />
+            </Link>
+          </Button>
         </div>
       </section>
       <section className="section section-light" aria-labelledby="t-faq-domaine">

@@ -1,36 +1,13 @@
 import { ClipboardList, FileCheck2, FlaskConical, LineChart, ShieldCheck, Repeat2, OctagonX, Siren, ScrollText } from 'lucide-react'
 import { BookButton, FinalCta, PageHero, SectionTitle } from '@/components/site/blocks'
 import { Reveal } from '@/components/site/Reveal'
+import { DEMARCHE } from '@/data/catalogue'
 
 const STEPS = [
-  {
-    Icon: ClipboardList,
-    title: 'Appel de 30 minutes',
-    meta: 'Faire connaissance',
-    text: 'Vous nous décrivez le fonctionnement du cabinet et ce qui vous prend du temps. Nous vérifions ensemble si Maison Clerc peut vous aider.',
-    points: ['Vos outils actuels', 'Les tâches administratives répétitives', 'Les priorités du cabinet'],
-  },
-  {
-    Icon: FileCheck2,
-    title: 'Étude offerte',
-    meta: '1 h 30',
-    text: 'Nous cartographions les tâches, les informations nécessaires et les règles à respecter.',
-    points: ['Le périmètre utile', 'Les points de vigilance', 'Les automatisations prioritaires'],
-  },
-  {
-    Icon: FlaskConical,
-    title: 'Proposition puis mise en service',
-    meta: 'Proposition sous 48 h · mise en service en 2 semaines',
-    text: 'Vous recevez une proposition chiffrée. Les messages sont rédigés avec vous et validés avant leur usage. Une semaine de test précède tout envoi aux clients.',
-    points: ['Périmètre et prix précis', 'Messages validés par le cabinet', 'Test avant mise en production'],
-  },
-  {
-    Icon: LineChart,
-    title: 'Suivi mensuel',
-    meta: 'Après la mise en service',
-    text: 'Nous suivons le fonctionnement, ajustons les règles validées et faisons le point sur les tâches automatisées.',
-    points: ['Un point régulier', 'Journal des envois', 'Alerte en cas de panne'],
-  },
+  { Icon: ClipboardList, meta: 'Temps 1', points: ['Fonctionnement du cabinet', 'Priorités à traiter'] },
+  { Icon: FileCheck2, meta: 'Temps 2', points: ['Périmètre utile', 'Points de vigilance'] },
+  { Icon: FlaskConical, meta: 'Temps 3', points: ['Forfait par chantier', 'Test avant tout envoi'] },
+  { Icon: LineChart, meta: 'Temps 4', points: ['Hébergement et supervision', 'Corrections et évolutions'] },
 ]
 const GARDE_FOUS = [
   { Icon: ShieldCheck, t: 'Règles validées', d: 'Rien ne part en dehors des règles et des textes validés par le cabinet.' },
@@ -54,15 +31,19 @@ export default function Methode() {
         <div className="container">
           <ol className="space-y-5">
             {STEPS.map((s, i) => (
-              <Reveal as="li" key={s.title} className="grid gap-6 border-t border-line py-6 md:grid-cols-[64px_1fr_1fr] md:gap-8 md:py-9">
+              <Reveal
+                as="li"
+                key={DEMARCHE[i].title}
+                className="grid gap-6 border-t border-line py-6 md:grid-cols-[64px_1fr_1fr] md:gap-8 md:py-9"
+              >
                 <span className="numero">{['I.', 'II.', 'III.', 'IV.'][i]}</span>
                 <div>
                   <p className="flex items-center gap-2 text-sm font-medium text-bordeaux">
                     <s.Icon className="size-4" strokeWidth={1.25} aria-hidden />
                     {s.meta}
                   </p>
-                  <h2 className="mt-2 text-2xl md:text-3xl">{s.title}</h2>
-                  <p className="mt-3 text-[15px] leading-relaxed text-muted">{s.text}</p>
+                  <h2 className="mt-2 text-2xl md:text-3xl">{DEMARCHE[i].title}</h2>
+                  <p className="mt-3 text-[15px] leading-relaxed text-muted">{DEMARCHE[i].text}</p>
                 </div>
                 <ul className="space-y-2 self-center border-t border-line pt-5 text-[15px] leading-relaxed md:border-l md:border-t-0 md:pl-8 md:pt-0">
                   {s.points.map((p) => (
