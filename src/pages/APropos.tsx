@@ -1,4 +1,5 @@
 import { Eye, Gauge, Hand } from 'lucide-react'
+import { Sceau } from '@/components/site/Sceau'
 import { FinalCta, FounderPhoto, PageHero, SectionTitle, fondateurPret } from '@/components/site/blocks'
 import { SITE } from '@/lib/site'
 import { Reveal } from '@/components/site/Reveal'
@@ -44,13 +45,8 @@ export default function APropos() {
               </p>
             </div>
           </Reveal>
-          <div className="border-y border-line py-8 md:px-8">
-            <p className="numero">I.</p>
-            <p className="mt-4 font-display text-3xl leading-tight">Le clerc numérique du cabinet.</p>
-            <div className="filet my-6" />
-            <p className="max-w-md leading-relaxed text-muted">
-              Des tâches administratives mieux suivies. La décision et la relation restent entre les mains de l’avocat.
-            </p>
+          <div className="flex justify-center text-bordeaux-soft">
+            <Sceau monogramme="fill-ivoire" className="w-full max-w-[360px]" />
           </div>
         </div>
       </section>
@@ -61,21 +57,24 @@ export default function APropos() {
               <FounderPhoto className="mx-auto max-w-[300px]" />
             </Reveal>
             <Reveal>
-              <h2 id="t-fondateur">Le fondateur</h2>
+              <p className="eyebrow">À propos</p>
+              <h2 id="t-fondateur" className="mt-3">
+                Le fondateur
+              </h2>
               <p className="lead mt-4">{SITE.fondateur.texte}</p>
             </Reveal>
           </div>
         </section>
       )}
-      <section className="section section-light" aria-labelledby="t-valeurs">
+      <section className="section section-alt" aria-labelledby="t-valeurs">
         <div className="container">
           <SectionTitle id="t-valeurs" eyebrow="Notre manière de travailler" title="Trois engagements" accent="pour le cabinet." />
           <ul className="grid gap-5 md:grid-cols-3">
             {VALEURS.map(({ Icon, t, d }, i) => (
-              <Reveal as="li" key={t} delay={i * 60} className="card p-6 md:p-7">
+              <Reveal as="li" key={t} delay={i * 60} className="border-t border-line pt-5 md:pt-6">
                 <Icon className="size-5 text-bordeaux" strokeWidth={1.25} aria-hidden />
                 <h3 className="mt-5">{t}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{d}</p>
+                <p className="mt-2 text-[15px] leading-relaxed text-muted">{d}</p>
               </Reveal>
             ))}
           </ul>

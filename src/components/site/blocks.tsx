@@ -1,5 +1,6 @@
 import { type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import { Sceau } from './Sceau'
 import { ArrowRight, Check } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Reveal } from './Reveal'
@@ -63,14 +64,15 @@ export function PageHero({
   before?: ReactNode
 }) {
   return (
-    <section className="section section-light border-b border-line">
+    <section className="section section-alt border-b border-line">
       <div className="container max-w-5xl">
         {before}
         {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
         <h1 className="mt-5 max-w-4xl">
           <TitleText title={title} accent={accent} />
         </h1>
-        {subtitle && <div className="lead mt-6 max-w-3xl">{subtitle}</div>}
+        <span className="mt-6 block h-px w-16 bg-bordeaux" aria-hidden />
+        {subtitle && <div className="lead mt-6 max-w-3xl text-[17px] leading-relaxed">{subtitle}</div>}
         {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
       </div>
     </section>
@@ -100,7 +102,7 @@ export function SectionTitle({
         <h2 id={id} className="mt-4">
           <TitleText title={title} accent={accent} dark={dark} />
         </h2>
-        {intro && <p className="lead mt-5">{intro}</p>}
+        {intro && <p className="lead mt-5 text-[17px] leading-relaxed">{intro}</p>}
       </Reveal>
     </div>
   )
@@ -119,23 +121,22 @@ export function FinalCta({
   children?: ReactNode
 }) {
   return (
-    <section className="section section-light">
-      <div className="container">
-        <div className="cta-panel px-6 py-12 md:px-12 md:py-16">
-          <div className="max-w-3xl">
-            <h2>
-              <TitleText title={title} accent={accent} dark />
-            </h2>
-            {text && <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/80 md:text-lg">{text}</p>}
-            <div className="mt-8 flex flex-wrap gap-3">
-              <BookButton variant="white" />
-              {secondary && (
-                <Button asChild variant="outline-dark" size="lg">
-                  <Link to="/test">Faire le test en 2 minutes</Link>
-                </Button>
-              )}
-              {children}
-            </div>
+    <section className="section section-bordeaux on-dark">
+      <div className="container flex flex-col items-center text-center">
+        <Sceau className="mb-7 w-20 text-bordeaux-soft md:w-24" monogramme="fill-ivoire" />
+        <div className="max-w-3xl">
+          <h2>
+            <TitleText title={title} accent={accent} dark />
+          </h2>
+          {text && <p className="mt-5 text-[17px] leading-relaxed text-muted-dark md:text-lg">{text}</p>}
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <BookButton variant="white" />
+            {secondary && (
+              <Button asChild variant="outline-dark" size="lg">
+                <Link to="/test">Faire le test en 2 minutes</Link>
+              </Button>
+            )}
+            {children}
           </div>
         </div>
       </div>
@@ -175,12 +176,29 @@ export const METHOD_STEPS = [
 ]
 export function MethodSteps({ dark, steps = METHOD_STEPS }: { dark?: boolean; steps?: { title: string; text: string }[] }) {
   return (
-    <ol className="grid gap-6 md:grid-cols-2">
+    <ol className="relative grid gap-8 md:grid-cols-2 lg:grid-cols-4 lg:gap-6">
       {steps.map((s, i) => (
-        <Reveal as="li" key={s.title} delay={i * 60} className={cn('border-t p-5 md:p-6', dark ? 'border-white/15' : 'border-line')}>
-          <p className="numero">{['I.', 'II.', 'III.', 'IV.'][i] ?? `${i + 1}.`}</p>
-          <h3 className="mt-3">{s.title}</h3>
-          <p className="mt-2 text-sm leading-relaxed text-muted">{s.text}</p>
+        <Reveal
+          as="li"
+          key={s.title}
+          delay={i * 60}
+          className={cn('relative border-t pt-5 lg:border-t-0 lg:pt-0', dark ? 'border-white/15' : 'border-line')}
+        >
+          <div className="relative mb-4 flex items-center lg:mb-5">
+            <span
+              className={cn(
+                'numero relative z-10 inline-flex size-12 items-center justify-center rounded-full border bg-ivoire text-2xl',
+                dark ? 'border-white/20 bg-noir text-bordeaux-soft' : 'border-bordeaux/30',
+              )}
+            >
+              {['I.', 'II.', 'III.', 'IV.'][i] ?? `${i + 1}.`}
+            </span>
+            {i < steps.length - 1 && (
+              <span className={cn('absolute left-12 right-[-1.5rem] top-1/2 hidden h-px lg:block', dark ? 'bg-white/15' : 'bg-line')} />
+            )}
+          </div>
+          <h3>{s.title}</h3>
+          <p className="mt-2 text-[15px] leading-relaxed text-muted">{s.text}</p>
         </Reveal>
       ))}
     </ol>

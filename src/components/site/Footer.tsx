@@ -8,7 +8,7 @@ export function Footer() {
   const h = 'eyebrow eyebrow-dark'
   return (
     <footer className="border-t-4 border-bordeaux bg-noir text-ivoire">
-      <div className="container grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1.2fr] md:py-16">
+      <div className="container grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.1fr_0.8fr_1.35fr_1fr] md:py-16">
         <div>
           <Logo tone="dark" variant="empile" className="h-14" />
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted-dark">
@@ -42,7 +42,7 @@ export function Footer() {
           </ul>
         </nav>
         <nav aria-label="Domaines de pratique">
-          <h2 className={h}>Domaines de pratique</h2>
+          <h2 className={`${h} whitespace-nowrap`}>Domaines de pratique</h2>
           <ul className="mt-4 space-y-1 text-sm">
             {DOMAINES.map((d) => (
               <li key={d.slug}>

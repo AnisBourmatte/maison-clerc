@@ -28,12 +28,15 @@ export default function Contact() {
           <div className="card order-2 p-5 md:p-8 lg:order-1">
             <p className="eyebrow">Votre demande</p>
             <h2 className="mt-4 text-2xl md:text-3xl">Votre message</h2>
-            <p className="mt-2 text-muted">Réponse sous 48 h ouvrées.</p>
+            <p className="mt-2 text-[15px] leading-relaxed text-muted">Réponse sous 48 h ouvrées.</p>
             <div className="mt-7">
               <ContactForm />
             </div>
           </div>
-          <aside className="card order-1 p-5 md:sticky md:top-24 md:order-2 md:p-8" aria-labelledby="t-resa">
+          <aside
+            className="card order-1 p-5 md:order-2 md:p-8 lg:sticky lg:top-[calc(var(--header-height)+1.5rem)]"
+            aria-labelledby="t-resa"
+          >
             <p className="eyebrow">Premier échange</p>
             <h2 id="t-resa" className="mt-4 text-2xl md:text-3xl">
               Réserver 30 min
@@ -44,6 +47,21 @@ export default function Contact() {
                 : 'Laissez votre message : nous vous proposerons un créneau par téléphone ou en visio.'}
             </p>
             <Calendrier />
+            <div className="mt-7 border-t border-line pt-6">
+              <h3 className="font-display text-xl">Ce qui se passe ensuite</h3>
+              <ol className="mt-4 space-y-4">
+                {[
+                  ['I.', 'Réponse sous 48 h ouvrées.'],
+                  ['II.', 'Échange de 30 minutes.'],
+                  ['III.', 'Étude offerte si utile.'],
+                ].map(([n, text]) => (
+                  <li key={n} className="flex gap-3 text-[15px] leading-relaxed">
+                    <span className="numero shrink-0">{n}</span>
+                    <span>{text}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
             <ul className="mt-6 space-y-4 text-sm">
               {isSet(SITE.phoneDisplay) && isSet(SITE.phoneHref) && (
                 <li className="flex gap-3">

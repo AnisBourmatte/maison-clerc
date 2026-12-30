@@ -54,7 +54,7 @@ export default function Methode() {
         <div className="container">
           <ol className="space-y-5">
             {STEPS.map((s, i) => (
-              <Reveal as="li" key={s.title} className="card grid gap-6 p-6 md:grid-cols-[64px_1fr_1fr] md:gap-8 md:p-9">
+              <Reveal as="li" key={s.title} className="grid gap-6 border-t border-line py-6 md:grid-cols-[64px_1fr_1fr] md:gap-8 md:py-9">
                 <span className="numero">{['I.', 'II.', 'III.', 'IV.'][i]}</span>
                 <div>
                   <p className="flex items-center gap-2 text-sm font-medium text-bordeaux">
@@ -62,9 +62,9 @@ export default function Methode() {
                     {s.meta}
                   </p>
                   <h2 className="mt-2 text-2xl md:text-3xl">{s.title}</h2>
-                  <p className="mt-3 text-muted">{s.text}</p>
+                  <p className="mt-3 text-[15px] leading-relaxed text-muted">{s.text}</p>
                 </div>
-                <ul className="space-y-2 self-center border-t border-line pt-5 text-sm md:border-l md:border-t-0 md:pl-8 md:pt-0">
+                <ul className="space-y-2 self-center border-t border-line pt-5 text-[15px] leading-relaxed md:border-l md:border-t-0 md:pl-8 md:pt-0">
                   {s.points.map((p) => (
                     <li key={p} className="flex gap-2">
                       <span aria-hidden className="mt-2 size-1.5 shrink-0 bg-bordeaux" />
@@ -91,13 +91,13 @@ export default function Methode() {
               <Reveal as="li" key={t} delay={(i % 3) * 50} className="card p-6">
                 <Icon className="size-5 text-bordeaux" strokeWidth={1.25} aria-hidden />
                 <h3 className="mt-4">{t}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{d}</p>
+                <p className="mt-2 text-[15px] leading-relaxed text-muted">{d}</p>
               </Reveal>
             ))}
           </ul>
         </div>
       </section>
-      <section className="section section-light">
+      <section className="section section-alt">
         <div className="container grid gap-8 md:grid-cols-2">
           <div>
             <SectionTitle eyebrow="Confidentialité" title="Le secret professionnel" accent="au cœur du cadre." />

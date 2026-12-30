@@ -8,34 +8,38 @@ import { cn } from '@/lib/utils'
 export const lienFormule = (id: string, metier?: string) => `/contact?formule=${id}${metier ? `&metier=${encodeURIComponent(metier)}` : ''}`
 
 function FormuleCard({ f, delay, titre: Titre }: { f: Formule; delay: number; titre: 'h2' | 'h3' }) {
-  const lancement = f.id === OFFRE_LANCEMENT.formule
   return (
     <Reveal delay={delay} className="flex flex-col">
       <article
         aria-labelledby={`f-${f.id}`}
         className={cn(
           'relative flex flex-1 flex-col border bg-papier p-6 md:p-7',
-          f.conseille ? 'border-bordeaux shadow-soft' : 'border-line',
+          f.conseille ? 'border-bordeaux shadow-lift lg:-translate-y-3' : 'border-line',
         )}
       >
-        {f.conseille && (
-          <span className="absolute -top-3 left-6 border border-bordeaux bg-ivoire px-3 py-1 text-xs font-semibold uppercase tracking-wider text-bordeaux">
-            Conseillée
-          </span>
+        {f.conseille ? (
+          <div className="-mx-6 -mt-6 flex min-h-[214px] flex-col bg-bordeaux-deep px-6 pb-6 pt-7 text-ivoire md:-mx-7 md:-mt-7 md:px-7">
+            <span className="inline-flex border border-ivoire/25 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-bordeaux-soft">
+              Conseillée
+            </span>
+            <Titre id={`f-${f.id}`} className="mt-4 text-[28px] leading-tight text-ivoire md:text-[32px]">
+              {f.nom}
+            </Titre>
+            <p className="mt-2 text-base leading-snug text-muted-dark">{f.promesse}</p>
+            <p className="mt-auto pt-6 font-display text-[32px] font-medium leading-none text-ivoire">{f.prix}</p>
+            <p className="mt-2 text-sm text-muted-dark">{f.sousPrix}</p>
+          </div>
+        ) : (
+          <div className="flex min-h-[187px] flex-col border-b border-line pb-6 pt-2">
+            <Titre id={`f-${f.id}`} className="text-[28px] leading-tight md:text-[32px]">
+              {f.nom}
+            </Titre>
+            <p className="mt-2 text-base leading-snug text-muted">{f.promesse}</p>
+            <p className="mt-auto pt-6 font-display text-[32px] font-medium leading-none">{f.prix}</p>
+            <p className="mt-2 text-sm text-muted">{f.sousPrix}</p>
+          </div>
         )}
-        {lancement && (
-          <p className="mb-5 border-l-2 border-bordeaux bg-bordeaux-pale px-4 py-3 text-sm leading-relaxed text-encre">
-            Offre de lancement : mise en service à {OFFRE_LANCEMENT.miseEnService}, {OFFRE_LANCEMENT.places} places, en échange d’un retour
-            d’expérience chiffré au bout de 3 mois.
-          </p>
-        )}
-        <Titre id={`f-${f.id}`} className="text-[28px] leading-tight md:text-[32px]">
-          {f.nom}
-        </Titre>
-        <p className="mt-2 text-base leading-snug text-muted">{f.promesse}</p>
-        <p className="mt-6 font-display text-[32px] font-medium leading-none">{f.prix}</p>
-        <p className="mt-2 text-sm text-muted">{f.sousPrix}</p>
-        <p className="mt-7 border-t border-line pt-5 text-sm font-semibold">{f.titreListe}</p>
+        <p className="mt-6 text-sm font-semibold">{f.titreListe}</p>
         <ul className="mt-3 space-y-3">
           {f.inclus.map((l) => (
             <li key={l.texte} className="flex gap-2.5 text-sm leading-relaxed">
@@ -61,10 +65,16 @@ function FormuleCard({ f, delay, titre: Titre }: { f: Formule; delay: number; ti
 
 export function FormulesGrid({ titre = 'h3' }: { titre?: 'h2' | 'h3' }) {
   return (
-    <div className="grid gap-6 lg:grid-cols-3 lg:items-stretch lg:gap-5">
-      {FORMULES.map((f, i) => (
-        <FormuleCard key={f.id} f={f} delay={i * 80} titre={titre} />
-      ))}
-    </div>
+    <>
+      <div className="mb-7 border-y border-bordeaux py-3 text-[15px] leading-relaxed text-encre">
+        Offre de lancement : mise en service à {OFFRE_LANCEMENT.miseEnService}, {OFFRE_LANCEMENT.places} places, en échange d’un retour
+        d’expérience chiffré au bout de 3 mois.
+      </div>
+      <div className="grid gap-6 lg:grid-cols-3 lg:items-stretch lg:gap-5">
+        {FORMULES.map((f, i) => (
+          <FormuleCard key={f.id} f={f} delay={i * 80} titre={titre} />
+        ))}
+      </div>
+    </>
   )
 }

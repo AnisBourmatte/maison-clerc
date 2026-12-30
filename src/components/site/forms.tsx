@@ -269,7 +269,7 @@ export function ContactForm() {
               key={p.v}
               className={cn(
                 'cursor-pointer rounded-[2px] border px-5 py-2.5 text-[15px] font-medium transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-bordeaux',
-                f.values.preference_contact === p.v ? 'border-bordeaux bg-bordeaux-pale text-bordeaux' : 'border-line bg-white text-encre',
+                f.values.preference_contact === p.v ? 'border-bordeaux bg-bordeaux-pale text-bordeaux' : 'border-line bg-papier text-encre',
               )}
             >
               <input

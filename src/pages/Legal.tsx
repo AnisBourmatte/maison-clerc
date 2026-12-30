@@ -7,16 +7,16 @@ function LegalLayout({ title, children }: { title: string; children: ReactNode }
     <>
       <PageHero eyebrow="Informations légales" title={title} subtitle="Informations relatives aux services de Maison Clerc." />
       <section className="section section-light">
-        <div className="container max-w-3xl space-y-8 text-[15px] leading-relaxed text-muted">{children}</div>
+        <div className="container max-w-[72ch] space-y-10 text-[15px] leading-relaxed text-encre">{children}</div>
       </section>
     </>
   )
 }
 function Bloc({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section>
-      <h2 className="mb-3 text-2xl">{title}</h2>
-      <div>{children}</div>
+    <section className="space-y-3 border-t border-line pt-6">
+      <h2 className="font-display text-3xl leading-tight text-encre">{title}</h2>
+      <div className="space-y-3 text-muted">{children}</div>
     </section>
   )
 }
@@ -46,7 +46,6 @@ export function MentionsLegales() {
           Les textes et éléments graphiques du site sont protégés par le droit de la propriété intellectuelle. Toute reproduction ou
           représentation non autorisée est interdite.
         </p>
-        <p className="mt-3">Photographie de l’accueil : Krists Luhaers, via Unsplash, utilisée selon la licence Unsplash.</p>
       </Bloc>
       <Bloc title="Responsabilité">
         <p>

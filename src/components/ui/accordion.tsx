@@ -15,7 +15,10 @@ export const AccordionTrigger = React.forwardRef<React.ElementRef<typeof A.Trigg
     <A.Header className="flex">
       <A.Trigger
         ref={ref}
-        className={cn('group flex flex-1 items-center justify-between gap-4 py-5 text-left font-display text-base font-semibold md:text-lg', className)}
+        className={cn(
+          'group flex flex-1 items-center justify-between gap-4 py-5 text-left font-display text-base font-semibold md:text-lg',
+          className,
+        )}
         {...props}
       >
         {children}

@@ -56,13 +56,13 @@ export default function Offres() {
           </Reveal>
         </div>
       </section>
-      <section className="section section-bordeaux" aria-labelledby="t-etapes">
+      <section className="section section-alt" aria-labelledby="t-etapes">
         <div className="container">
           <SectionTitle id="t-etapes" eyebrow="La suite, en quatre temps" title="Une mise en place" accent="sans détour." />
           <MethodSteps steps={ETAPES} />
         </div>
       </section>
-      <section className="section section-light" aria-labelledby="t-engagements">
+      <section className="section section-bordeaux" aria-labelledby="t-engagements">
         <div className="container grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
           <Reveal>
             <h2 id="t-engagements">
@@ -70,7 +70,7 @@ export default function Offres() {
             </h2>
           </Reveal>
           <Reveal>
-            <CheckList className="text-base" items={ENGAGEMENTS} />
+            <CheckList className="grid gap-x-8 gap-y-4 space-y-0 md:grid-cols-2" items={ENGAGEMENTS} />
           </Reveal>
         </div>
       </section>

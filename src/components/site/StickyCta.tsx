@@ -38,27 +38,27 @@ export function StickyCta() {
       aria-label="Réserver un échange"
       inert={!visible}
       className={cn(
-        'on-light fixed inset-x-3 bottom-3 z-30 mx-auto flex max-w-xl items-center gap-2 border border-line bg-papier p-2 pl-4 shadow-lift transition-[opacity,transform] duration-300 sm:gap-3',
+        'on-dark sticky bottom-0 z-30 mx-auto flex max-w-xl items-center gap-2 border border-white/10 bg-noir p-2 pl-4 text-ivoire shadow-lift transition-[opacity,transform] duration-300 sm:fixed sm:inset-x-3 sm:bottom-3 sm:gap-3',
         visible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0',
       )}
     >
-      <p className="hidden flex-1 text-sm leading-snug text-muted sm:block">30 minutes pour faire le point sur votre cabinet.</p>
+      <p className="hidden flex-1 text-sm leading-snug text-muted-dark sm:block">30 minutes pour faire le point sur votre cabinet.</p>
       <Link
         to="/contact"
-        className="inline-flex h-11 flex-1 items-center justify-center gap-1.5 bg-bordeaux px-4 text-sm font-semibold text-ivoire hover:bg-bordeaux-deep sm:flex-none"
+        className="inline-flex h-11 flex-1 items-center justify-center gap-1.5 bg-ivoire px-4 text-sm font-semibold text-noir transition-colors duration-200 hover:bg-creme sm:flex-none"
       >
         Réserver 30 min <ArrowRight className="size-4" strokeWidth={1.5} aria-hidden />
       </Link>
       <Link
         to="/test"
-        className="hidden whitespace-nowrap px-1 text-sm font-medium text-bordeaux underline-offset-4 hover:underline md:inline"
+        className="hidden whitespace-nowrap px-1 text-sm font-medium text-bordeaux-soft underline-offset-4 transition-colors duration-200 hover:text-ivoire hover:underline md:inline"
       >
         Le test en 2 minutes
       </Link>
       <button
         type="button"
         onClick={fermer}
-        className="grid size-11 shrink-0 place-items-center text-muted hover:bg-creme hover:text-encre"
+        className="grid size-11 shrink-0 place-items-center text-muted-dark transition-colors duration-200 hover:bg-white/10 hover:text-ivoire"
         aria-label="Fermer ce bandeau"
       >
         <X className="size-4" strokeWidth={1.5} aria-hidden />

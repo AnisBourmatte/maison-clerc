@@ -1,3 +1,6 @@
+/** Couleur lue dans une variable CSS de canaux RVB, compatible avec les modificateurs d'opacité (bg-bordeaux/20). */
+const tok = (name) => `rgb(var(--${name}) / <alpha-value>)`
+
 /** @type {import('tailwindcss').Config} */
 // Direction artistique « Bordeaux Palais » : ivoire, encre chaude, bordeaux de la robe. Pas de dégradé ni de lueur.
 export default {
@@ -5,39 +8,42 @@ export default {
   theme: {
     container: { center: true, padding: { DEFAULT: '1.25rem', md: '2.5rem' }, screens: { '2xl': '1200px' } },
     extend: {
+      // Valeurs dans src/index.css (:root, jetons primitifs en canaux RVB).
       colors: {
         /** Fond de page */
-        ivoire: '#F5F0E6',
+        ivoire: tok('ivoire'),
         /** Cartes et surfaces posées sur l'ivoire */
-        papier: '#FBF8F2',
+        papier: tok('papier'),
         /** Sections alternées, un ton plus soutenu que l'ivoire */
-        creme: '#ECE4D5',
+        creme: tok('creme'),
         /** Texte principal */
-        encre: '#1B1715',
+        encre: tok('encre'),
         /** Sections sombres */
-        noir: '#141110',
-        'noir-2': '#1F1A18',
+        noir: tok('noir'),
+        'noir-2': tok('noir-2'),
         bordeaux: {
-          DEFAULT: '#5C1A27',
-          deep: '#4A1420',
+          DEFAULT: tok('bordeaux'),
+          deep: tok('bordeaux-deep'),
+          light: tok('bordeaux-light'),
+          darker: tok('bordeaux-darker'),
           /** Bordeaux lisible sur fond sombre */
-          soft: '#C99AA2',
+          soft: tok('bordeaux-soft'),
           /** Fond teinté très clair (survol, sélection) */
-          pale: '#F1E6E3',
+          pale: tok('bordeaux-pale'),
         },
         /** Validation (« signé », « payé ») */
-        signe: '#2F6B4F',
-        muted: '#5E5650',
-        'muted-dark': '#B8ADA3',
-        line: '#DDD3C4',
+        signe: tok('signe'),
+        muted: tok('muted'),
+        'muted-dark': tok('muted-dark'),
+        line: tok('line'),
       },
       fontFamily: {
         display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
         sans: ['Inter', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        soft: '0 1px 2px rgba(27,23,21,0.04), 0 12px 32px -20px rgba(27,23,21,0.18)',
-        lift: '0 1px 2px rgba(27,23,21,0.05), 0 28px 60px -30px rgba(74,20,32,0.30)',
+        soft: '0 1px 2px rgb(var(--encre) / 0.04), 0 12px 32px -20px rgb(var(--encre) / 0.18)',
+        lift: '0 1px 2px rgb(var(--encre) / 0.05), 0 28px 60px -30px rgb(var(--bordeaux-deep) / 0.30)',
       },
       keyframes: {
         'acc-down': { from: { height: '0' }, to: { height: 'var(--radix-accordion-content-height)' } },

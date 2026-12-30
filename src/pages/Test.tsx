@@ -66,7 +66,7 @@ function Question({
         aria-valuemax={total}
         aria-valuenow={index}
         aria-valuetext={`Question ${index + 1} sur ${total}`}
-        className="mt-3 h-2 overflow-hidden rounded-full bg-line"
+        className="mt-3 h-1 overflow-hidden rounded-full bg-line"
       >
         <div
           className="h-full rounded-full bg-bordeaux transition-[width] duration-300"
@@ -88,7 +88,7 @@ function Question({
               aria-pressed={choisi === points}
               onClick={() => onChoix(points)}
               className={cn(
-                'flex min-h-14 w-full items-center justify-between gap-3 rounded-[2px] border bg-white px-5 py-4 text-left text-[17px] font-medium transition-colors hover:border-bordeaux focus-visible:outline-bordeaux',
+                'flex min-h-[52px] w-full items-center justify-between gap-3 rounded-[2px] border bg-papier px-5 py-4 text-left text-[17px] font-medium transition-colors duration-200 hover:border-bordeaux hover:bg-bordeaux-pale focus-visible:outline-bordeaux',
                 choisi === points ? 'border-bordeaux bg-bordeaux-pale text-bordeaux' : 'border-line',
               )}
             >
@@ -100,7 +100,7 @@ function Question({
                   choisi === points ? 'border-bordeaux bg-bordeaux' : 'border-line',
                 )}
               >
-                {choisi === points && <span className="size-2 rounded-full bg-white" />}
+                {choisi === points && <span className="size-2 rounded-full bg-ivoire" />}
               </span>
             </button>
           ))}
@@ -137,19 +137,23 @@ function Resultat({ activite, reponses, onRecommencer }: { activite: string; rep
         Votre résultat
       </h2>
 
-      <div className="cta-panel relative overflow-hidden rounded-[2px] p-6 text-white md:p-8">
-        <div className="relative">
+      <div className="overflow-hidden rounded-[2px] border border-line bg-papier shadow-soft">
+        <div className="bg-bordeaux px-6 py-4 text-ivoire md:px-8">
+          <p className="eyebrow eyebrow-dark">Votre résultat</p>
+          <p className="mt-1 font-display text-3xl">La formule qui correspond à vos priorités</p>
+        </div>
+        <div className="relative bg-ivoire p-6 text-encre md:p-8">
           {formule ? (
             <>
               <p className="eyebrow eyebrow-dark">Formule conseillée</p>
               <p className="mt-2 font-display text-[36px] font-extrabold leading-none tracking-[-0.04em]">{formule.nom}</p>
-              <p className="mt-3 text-lg text-white/85">{formule.promesse}</p>
-              <p className="mt-1 text-white/70">
+              <p className="mt-3 text-[15px] leading-relaxed text-muted">{formule.promesse}</p>
+              <p className="mt-1 text-muted">
                 {formule.prix} · {formule.sousPrix}
               </p>
-              <p className="mt-5 text-[17px] text-white/90">
-                Vos deux besoins principaux : <strong className="text-white">{nomBesoin(b1.id, activite)}</strong> et{' '}
-                <strong className="text-white">{nomBesoin(b2.id, activite)}</strong>.
+              <p className="mt-5 text-[15px] leading-relaxed text-encre">
+                Vos deux besoins principaux : <strong>{nomBesoin(b1.id, activite)}</strong> et <strong>{nomBesoin(b2.id, activite)}</strong>
+                .
               </p>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                 <Button asChild>
