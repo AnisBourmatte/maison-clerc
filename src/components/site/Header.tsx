@@ -14,8 +14,8 @@ const NAV = [
 ]
 const linkCls = ({ isActive }: { isActive: boolean }) =>
   cn(
-    'border-b px-2 py-2 text-sm transition-colors duration-200 hover:text-ivoire',
-    isActive ? 'border-bordeaux-soft text-ivoire' : 'border-transparent text-ivoire/80',
+    'border-b px-2 py-2 text-sm transition-colors duration-200 hover:text-bordeaux',
+    isActive ? 'border-bordeaux text-bordeaux' : 'border-transparent text-encre',
   )
 
 function DomainesMenu() {
@@ -27,8 +27,8 @@ function DomainesMenu() {
       <button
         type="button"
         className={cn(
-          'inline-flex items-center gap-1 border-b px-2 py-2 text-sm transition-colors duration-200 hover:text-ivoire',
-          pathname.startsWith('/domaines/') ? 'border-bordeaux-soft text-ivoire' : 'border-transparent text-ivoire/80',
+          'inline-flex items-center gap-1 border-b px-2 py-2 text-sm transition-colors duration-200 hover:text-bordeaux',
+          pathname.startsWith('/domaines/') ? 'border-bordeaux text-bordeaux' : 'border-transparent text-encre',
         )}
         aria-expanded={open}
         onClick={() => setOpen(!open)}
@@ -67,7 +67,7 @@ function MobileMenu() {
       <Dialog.Trigger asChild>
         <button
           type="button"
-          className="grid size-11 place-items-center border border-white/25 text-ivoire transition-colors duration-200 hover:border-bordeaux-soft"
+          className="grid size-11 place-items-center border border-line text-encre transition-colors duration-200 hover:border-bordeaux hover:text-bordeaux"
           aria-label="Ouvrir le menu"
         >
           <Menu className="size-5" strokeWidth={1.5} />
@@ -114,10 +114,10 @@ function MobileMenu() {
 
 export function Header() {
   return (
-    <header className="on-dark sticky top-0 z-40 border-b border-white/10 bg-bordeaux-deep text-ivoire">
+    <header className="on-light sticky top-0 z-40 border-b border-line bg-ivoire text-encre">
       <div className="container flex h-[76px] items-center justify-between gap-5">
         <Link to="/" aria-label="Maison Clerc, accueil">
-          <Logo tone="dark" />
+          <Logo tone="light" />
         </Link>
         <nav className="hidden items-center gap-1 self-stretch lg:flex" aria-label="Navigation principale">
           <NavLink className={linkCls} to="/offres">
@@ -130,7 +130,7 @@ export function Header() {
             </NavLink>
           ))}
         </nav>
-        <Button asChild variant="white" className="hidden lg:inline-flex">
+        <Button asChild className="hidden lg:inline-flex">
           <Link to="/contact">Réserver 30 min</Link>
         </Button>
         <div className="lg:hidden">
