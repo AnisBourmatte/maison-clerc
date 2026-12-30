@@ -57,10 +57,11 @@ export default function Home() {
   return (
     <>
       <section className="section section-light border-b border-line">
-        <div className="container grid items-end gap-10 lg:grid-cols-[1.4fr_0.6fr]">
+        {/* Mobile : texte, photo, engagements. Grand écran : photo à droite sur toute la hauteur. */}
+        <div className="container grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-x-16">
           <div>
             <p className="eyebrow">Maison Clerc · Automatisation pour cabinets d’avocats</p>
-            <h1 className="mt-5 max-w-4xl">
+            <h1 className="mt-5 max-w-4xl lg:text-[68px] xl:text-[76px]">
               Vos dossiers avancent.<span className="block accent">Même pendant l’audience.</span>
             </h1>
             <p className="lead mt-6 max-w-3xl">
@@ -74,15 +75,34 @@ export default function Home() {
               </Button>
             </div>
           </div>
-          <ul className="hidden divide-y divide-line border-l border-line pl-7 lg:block">
+          <figure className="relative mb-3 mr-3 self-center lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mr-0">
+            {/* Cadre bordeaux décalé derrière la photo */}
+            <div className="absolute inset-0 translate-x-3 translate-y-3 border border-bordeaux" aria-hidden />
+            <div className="relative overflow-hidden bg-noir">
+              <img
+                src={`${import.meta.env.BASE_URL}hero-bibliotheque-720.webp`}
+                srcSet={`${import.meta.env.BASE_URL}hero-bibliotheque-720.webp 720w, ${import.meta.env.BASE_URL}hero-bibliotheque-1080.webp 1080w`}
+                sizes="(min-width: 1024px) 40vw, 100vw"
+                width={1080}
+                height={1350}
+                alt="Rayonnage d’ouvrages de droit reliés"
+                fetchPriority="high"
+                decoding="async"
+                className="aspect-[4/3] w-full object-cover sm:aspect-[16/10] lg:aspect-[4/5]"
+              />
+              {/* Voile bordeaux : accorde les rouges de la photo à la couleur de la marque */}
+              <div className="absolute inset-0 bg-bordeaux-deep/25 mix-blend-multiply" aria-hidden />
+            </div>
+          </figure>
+          <ul className="grid gap-6 border-t border-line pt-8 sm:grid-cols-3 lg:col-start-1">
             {[
               { n: 'I.', t: 'Étude offerte', d: 'Une heure et demie pour repérer ce qui prend du temps au cabinet.' },
               { n: 'II.', t: 'En service en 2 semaines', d: 'Dont une semaine de test avant tout envoi à vos clients.' },
               { n: 'III.', t: 'Secret professionnel', d: 'Aucune IA sur le contenu des dossiers, hébergement dans l’Union européenne.' },
             ].map((x) => (
-              <li key={x.n} className="py-5 first:pt-0 last:pb-0">
+              <li key={x.n}>
                 <p className="numero">{x.n}</p>
-                <p className="mt-2 font-display text-2xl">{x.t}</p>
+                <p className="mt-2 font-display text-xl">{x.t}</p>
                 <p className="mt-1 text-sm leading-relaxed text-muted">{x.d}</p>
               </li>
             ))}

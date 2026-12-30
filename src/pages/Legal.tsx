@@ -46,6 +46,7 @@ export function MentionsLegales() {
           Les textes et éléments graphiques du site sont protégés par le droit de la propriété intellectuelle. Toute reproduction ou
           représentation non autorisée est interdite.
         </p>
+        <p className="mt-3">Photographie de l’accueil : Krists Luhaers, via Unsplash, utilisée selon la licence Unsplash.</p>
       </Bloc>
       <Bloc title="Responsabilité">
         <p>
@@ -71,8 +72,8 @@ export function Confidentialite() {
       <Bloc title="Données traitées">
         <p>
           Lorsqu’un visiteur utilise un formulaire, Maison Clerc traite les coordonnées et informations qu’il transmet, ainsi que sa demande
-          et, le cas échéant, les réponses au test. Les données sont utilisées pour répondre, étudier la
-          demande et assurer le suivi des échanges.
+          et, le cas échéant, les réponses au test. Les données sont utilisées pour répondre, étudier la demande et assurer le suivi des
+          échanges.
         </p>
       </Bloc>
       <Bloc title="Fondements et conservation">

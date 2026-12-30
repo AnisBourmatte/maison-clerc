@@ -23,7 +23,7 @@ function DomainesMenu() {
   const { pathname } = useLocation()
   useEffect(() => setOpen(false), [pathname])
   return (
-    <div className="relative">
+    <div className="relative flex items-center self-stretch">
       <button
         type="button"
         className={cn(
@@ -40,7 +40,7 @@ function DomainesMenu() {
         <ChevronDown className={cn('size-4 transition-transform', open && 'rotate-180')} strokeWidth={1.5} aria-hidden />
       </button>
       {open && (
-        <div className="on-light absolute left-0 top-full z-50 mt-2 w-72 border border-line border-t-2 border-t-bordeaux bg-papier p-2 text-encre shadow-lift">
+        <div className="on-light absolute left-0 top-full z-50 mt-px w-72 border border-line border-t-2 border-t-bordeaux bg-papier p-2 text-encre shadow-lift">
           {DOMAINES.map((d) => (
             <Link
               key={d.slug}
@@ -119,7 +119,7 @@ export function Header() {
         <Link to="/" aria-label="Maison Clerc, accueil">
           <Logo tone="dark" />
         </Link>
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Navigation principale">
+        <nav className="hidden items-center gap-1 self-stretch lg:flex" aria-label="Navigation principale">
           <NavLink className={linkCls} to="/offres">
             Offres
           </NavLink>
