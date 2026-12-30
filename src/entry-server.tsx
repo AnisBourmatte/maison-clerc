@@ -6,7 +6,6 @@ import { AppRoutes, type Pages } from './AppRoutes'
 // Pages importées d'avance : le HTML contient directement le texte de chaque page.
 import Home from '@/pages/Home'
 import Offres from '@/pages/Offres'
-import Calculateur from '@/pages/Calculateur'
 import Test from '@/pages/Test'
 import Domaine from '@/pages/Domaine'
 import Methode from '@/pages/Methode'
@@ -15,7 +14,7 @@ import Contact from '@/pages/Contact'
 import { MentionsLegales, Confidentialite, Cgv } from '@/pages/Legal'
 import NotFound from '@/pages/NotFound'
 
-const PAGES: Pages = { Home, Offres, Calculateur, Test, Domaine, Methode, APropos, Contact, MentionsLegales, Confidentialite, Cgv, NotFound }
+const PAGES: Pages = { Home, Offres, Test, Domaine, Methode, APropos, Contact, MentionsLegales, Confidentialite, Cgv, NotFound }
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '')
 

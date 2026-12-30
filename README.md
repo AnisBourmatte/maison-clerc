@@ -27,13 +27,13 @@ Le site présente des coordonnées publiques et le domaine Maison Clerc. La sect
 
 ## Formulaires
 
-Les formulaires de contact, calculateur et test envoient une requête POST JSON à `SITE.formEndpoint`. Le message de succès n’apparaît qu’après une réponse HTTP 2xx. Tant que l’adresse n’est pas configurée, le formulaire signale que l’envoi n’a pas abouti. Le champ caché `website` sert de protection anti-robot et n’est jamais transmis.
+Les formulaires de contact et de test envoient une requête POST JSON à `SITE.formEndpoint`. Le message de succès n’apparaît qu’après une réponse HTTP 2xx. Tant que l’adresse n’est pas configurée, le formulaire signale que l’envoi n’a pas abouti. Le champ caché `website` sert de protection anti-robot et n’est jamais transmis.
 
-Les champs métier sont alignés sur `supabase/demandes.sql`. Le champ `metier` contient le domaine de pratique. Les origines utilisées sont `contact`, `calculateur` et `diagnostic`.
+Les champs métier sont alignés sur `supabase/demandes.sql`. Le champ `metier` contient le domaine de pratique. Les origines utilisées sont `contact` et `diagnostic`.
 
 ## Hébergement
 
-Le site est statique dans `dist/`. Netlify, Vercel, Cloudflare Pages ou un hébergeur français peuvent le servir. Les routes publiées sont `/`, `/offres`, `/calculateur`, `/test`, `/methode`, `/a-propos`, `/contact`, `/mentions-legales`, `/confidentialite`, `/cgv` et `/domaines/<slug>`.
+Le site est statique dans `dist/`. Netlify, Vercel, Cloudflare Pages ou un hébergeur français peuvent le servir. Les routes publiées sont `/`, `/offres`, `/test`, `/methode`, `/a-propos`, `/contact`, `/mentions-legales`, `/confidentialite`, `/cgv` et `/domaines/<slug>`.
 
 Pour publier dans un sous-dossier, définissez `BASE_PATH` au build (ex. `BASE_PATH=/maison-clerc/ npm run build`) : les liens, les ressources et le routeur en tiennent compte. Sans `BASE_PATH`, le site est servi à la racine.
 
@@ -44,7 +44,6 @@ GitHub Pages : `.github/workflows/pages.yml` construit et publie le site à chaq
 - Formules et tarifs : `src/data/catalogue.ts`.
 - Domaines de pratique et leurs contenus : `src/data/domaines.ts`.
 - Questions du test et recommandations : `src/data/diagnostic.ts`.
-- Calculateur d’heures facturables perdues : `src/lib/calc.ts`.
 - Référencement : `src/lib/seo-data.ts` et `scripts/seo.mjs`.
 
 ## Confidentialité

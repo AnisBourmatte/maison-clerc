@@ -56,7 +56,7 @@ export default function Offres() {
           </Reveal>
         </div>
       </section>
-      <section className="section section-alt" aria-labelledby="t-etapes">
+      <section className="section section-bordeaux" aria-labelledby="t-etapes">
         <div className="container">
           <SectionTitle id="t-etapes" eyebrow="La suite, en quatre temps" title="Une mise en place" accent="sans détour." />
           <MethodSteps steps={ETAPES} />

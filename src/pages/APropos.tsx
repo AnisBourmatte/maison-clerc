@@ -25,7 +25,7 @@ export default function APropos() {
         accent="pour votre cabinet."
         subtitle="Maison Clerc accompagne exclusivement les cabinets d’avocats dans l’automatisation de leur travail administratif."
       />
-      <section className="section section-alt" aria-labelledby="t-nom">
+      <section className="section section-bordeaux" aria-labelledby="t-nom">
         <div className="container grid items-center gap-10 md:grid-cols-2">
           <Reveal>
             <p className="eyebrow">L’origine du nom</p>

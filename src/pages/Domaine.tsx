@@ -87,7 +87,7 @@ export default function Domaine({ slug }: { slug: string }) {
         </div>
       </section>
       {d.encadre && (
-        <section className="section section-alt" aria-labelledby="t-encadre">
+        <section className="section section-bordeaux" aria-labelledby="t-encadre">
           <div className="container grid gap-8 md:grid-cols-[1fr_1.5fr]">
             <h2 id="t-encadre">{d.encadre.titre}</h2>
             <ul className="divide-y divide-line border-y border-line">

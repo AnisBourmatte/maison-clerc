@@ -1,6 +1,6 @@
 import { SITE, isSet } from './site'
 
-export type Origine = 'contact' | 'calculateur' | 'diagnostic'
+export type Origine = 'contact' | 'diagnostic'
 
 /** Corps JSON envoyé en POST à SITE.formEndpoint (mêmes noms que les colonnes de la table « demandes »). */
 export type Demande = {
@@ -17,7 +17,6 @@ export type Demande = {
   /** « Ce qui vous intéresse » : id de formule (cabinet, cabinet-plus, sur-mesure), « lancement » ou « je-ne-sais-pas ». */
   service?: string
   consentement: boolean
-  simulateur?: Record<string, number>
   /** Données propres au formulaire, notamment les réponses du test. */
   details?: Record<string, unknown>
   /** Champ piège anti-spam : toujours vide pour un humain. */

@@ -71,7 +71,7 @@ export function Confidentialite() {
       <Bloc title="Données traitées">
         <p>
           Lorsqu’un visiteur utilise un formulaire, Maison Clerc traite les coordonnées et informations qu’il transmet, ainsi que sa demande
-          et, le cas échéant, les réponses au test ou hypothèses du calculateur. Les données sont utilisées pour répondre, étudier la
+          et, le cas échéant, les réponses au test. Les données sont utilisées pour répondre, étudier la
           demande et assurer le suivi des échanges.
         </p>
       </Bloc>

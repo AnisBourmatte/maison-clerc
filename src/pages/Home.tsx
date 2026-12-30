@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Check, FileClock, FileText, MessageSquareText, Wallet } from 'lucide-react'
 import { BookButton, ExampleTag, FaqList, FinalCta, MethodSteps, SectionTitle, type Faq } from '@/components/site/blocks'
@@ -7,8 +6,6 @@ import { Reveal } from '@/components/site/Reveal'
 import { Button } from '@/components/ui/button'
 import { DOMAINES } from '@/data/domaines'
 import { REPONSE_PRIX } from '@/data/catalogue'
-import { CALC_DEFAULTS, computeCalc } from '@/lib/calc'
-import { formatEur } from '@/lib/utils'
 
 const AUTOMATISATIONS = [
   {
@@ -56,68 +53,6 @@ const FRISE = [
   { date: 'J+15', texte: 'Nouvelle relance', etat: 'Toujours en attente' },
   { date: 'Réglée', texte: 'Paiement reçu', etat: 'Relances arrêtées' },
 ]
-function CalculateurExpress() {
-  const [avocats, setAvocats] = useState(CALC_DEFAULTS.avocats)
-  const [heuresAdmin, setHeuresAdmin] = useState(CALC_DEFAULTS.heuresAdmin)
-  const [taux, setTaux] = useState(CALC_DEFAULTS.taux)
-  const resultat = computeCalc({ ...CALC_DEFAULTS, avocats, heuresAdmin, taux })
-  return (
-    <div className="card grid gap-8 p-6 md:grid-cols-[1fr_1fr] md:p-9">
-      <div>
-        <label className="block text-sm font-medium" htmlFor="calc-avocats">
-          Avocats concernés
-        </label>
-        <input
-          id="calc-avocats"
-          type="number"
-          min="1"
-          max="20"
-          value={avocats}
-          onChange={(e) => setAvocats(Number(e.target.value))}
-          className="mt-2 w-full border border-line bg-ivoire px-3 py-2"
-        />
-        <label className="mt-5 block text-sm font-medium" htmlFor="calc-heures">
-          Heures administratives par avocat et par semaine
-        </label>
-        <input
-          id="calc-heures"
-          type="number"
-          min="0"
-          max="80"
-          value={heuresAdmin}
-          onChange={(e) => setHeuresAdmin(Number(e.target.value))}
-          className="mt-2 w-full border border-line bg-ivoire px-3 py-2"
-        />
-        <label className="mt-5 block text-sm font-medium" htmlFor="calc-taux">
-          Taux horaire HT (€)
-        </label>
-        <input
-          id="calc-taux"
-          type="number"
-          min="0"
-          max="2000"
-          step="10"
-          value={taux}
-          onChange={(e) => setTaux(Number(e.target.value))}
-          className="mt-2 w-full border border-line bg-ivoire px-3 py-2"
-        />
-      </div>
-      <div className="flex flex-col justify-center border-t border-line pt-6 md:border-l md:border-t-0 md:pl-8 md:pt-0">
-        <p className="eyebrow">Estimation indicative</p>
-        <p className="mt-4 font-display text-4xl text-bordeaux">{formatEur(resultat.valeurMois)}</p>
-        <p className="mt-2 leading-relaxed text-muted">de temps facturable perdu chaque mois, selon vos estimations.</p>
-        <p className="mt-4 text-sm text-muted">
-          Cette estimation ne mesure pas un gain garanti. Elle aide à mettre en perspective le temps administratif du cabinet.
-        </p>
-        <Button asChild variant="outline" className="mt-6 self-start">
-          <Link to="/calculateur">
-            Affiner le calcul <ArrowRight className="size-4" strokeWidth={1.5} />
-          </Link>
-        </Button>
-      </div>
-    </div>
-  )
-}
 export default function Home() {
   return (
     <>
@@ -260,19 +195,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="section section-light" aria-labelledby="t-calcul">
-        <div className="container">
-          <SectionTitle
-            id="t-calcul"
-            eyebrow="Calcul express"
-            title="Combien de temps"
-            accent="reste non facturé ?"
-            intro="Une estimation à partir de vos propres chiffres, pas une promesse de résultat."
-          />
-          <CalculateurExpress />
-        </div>
-      </section>
-      <section className="section section-alt" aria-labelledby="t-methode">
+      <section className="section section-bordeaux" aria-labelledby="t-methode">
         <div className="container">
           <SectionTitle id="t-methode" eyebrow="La méthode" title="Quatre étapes," accent="un cadre clair." />
           <MethodSteps />
@@ -314,9 +237,9 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="section section-alt" aria-labelledby="t-lancement">
+      <section className="section section-bordeaux" aria-labelledby="t-lancement">
         <div className="container">
-          <div className="card grid gap-8 p-7 md:grid-cols-[1fr_auto] md:items-center md:p-10">
+          <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
             <div>
               <p className="eyebrow">Offre de lancement · 3 places</p>
               <h2 id="t-lancement" className="mt-4">
@@ -326,7 +249,7 @@ export default function Home() {
                 Au lieu de 1 490 € HT, en échange d’un retour d’expérience chiffré au bout de 3 mois.
               </p>
             </div>
-            <Button asChild size="lg">
+            <Button asChild size="lg" variant="white">
               <Link to="/contact?formule=cabinet">
                 Parler de l’offre <ArrowRight className="size-4" strokeWidth={1.5} />
               </Link>

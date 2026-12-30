@@ -12,5 +12,3 @@ export const SITE = {
 }
 
 export const isSet = (v: string | undefined | null): v is string => !!v && v.trim() !== '' && !v.includes('[')
-
-export const PRICING = { standardSetup: 1490, standardMonthly: 190, pilotSetup: 690 }

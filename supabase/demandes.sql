@@ -1,4 +1,4 @@
--- Table des demandes reçues par le site Maison Clerc (contact, calculateur, test).
+-- Table des demandes reçues par le site Maison Clerc (contact, test).
 -- À exécuter dans Supabase > SQL Editor.
 --
 -- Le site n'écrit plus directement dans Supabase : il envoie chaque demande en POST JSON
@@ -10,7 +10,7 @@
 create table if not exists public.demandes (
   id                  uuid primary key default gen_random_uuid(),
   created_at          timestamptz not null default now(),
-  source              text not null check (source in ('calculateur', 'contact', 'diagnostic')),
+  source              text not null check (source in ('contact', 'diagnostic')),
   page                text,
   prenom              text check (char_length(prenom) <= 100),
   nom                 text check (char_length(nom) <= 150),
@@ -21,10 +21,9 @@ create table if not exists public.demandes (
   message             text check (char_length(message) <= 5000),
   preference_contact  text check (preference_contact in ('appel', 'email')),
   service             text check (char_length(service) <= 60), -- « Ce qui vous intéresse » (id du catalogue)
-  origine             text check (origine in ('contact', 'calculateur', 'diagnostic')), -- formulaire d'origine
+  origine             text check (origine in ('contact', 'diagnostic')), -- formulaire d'origine
   details             jsonb, -- réponses du test
   consentement        boolean not null check (consentement = true),
-  simulateur          jsonb,
   traite              boolean not null default false
 );
 
@@ -57,9 +56,9 @@ alter table public.demandes add column if not exists details jsonb;
 
 -- Origines de formulaire et valeurs de domaine de pratique.
 alter table public.demandes drop constraint if exists demandes_origine_check;
-alter table public.demandes add constraint demandes_origine_check check (origine in ('contact', 'calculateur', 'diagnostic'));
+alter table public.demandes add constraint demandes_origine_check check (origine in ('contact', 'diagnostic'));
 alter table public.demandes drop constraint if exists demandes_source_check;
-alter table public.demandes add constraint demandes_source_check check (source in ('calculateur', 'contact', 'diagnostic'));
+alter table public.demandes add constraint demandes_source_check check (source in ('contact', 'diagnostic'));
 
 -- Le test peut être rempli sans entreprise ni domaine de pratique.
 alter table public.demandes alter column entreprise drop not null;

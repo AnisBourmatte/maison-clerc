@@ -10,11 +10,13 @@ import { cn } from '@/lib/utils'
 const NAV = [
   { to: '/offres', label: 'Offres' },
   { to: '/methode', label: 'Méthode' },
-  { to: '/calculateur', label: 'Calculateur' },
   { to: '/a-propos', label: 'À propos' },
 ]
 const linkCls = ({ isActive }: { isActive: boolean }) =>
-  cn('px-2 py-2 text-sm transition-colors hover:text-bordeaux', isActive ? 'text-bordeaux' : 'text-encre')
+  cn(
+    'border-b px-2 py-2 text-sm transition-colors duration-200 hover:text-ivoire',
+    isActive ? 'border-bordeaux-soft text-ivoire' : 'border-transparent text-ivoire/80',
+  )
 
 function DomainesMenu() {
   const [open, setOpen] = useState(false)
@@ -25,8 +27,8 @@ function DomainesMenu() {
       <button
         type="button"
         className={cn(
-          'inline-flex items-center gap-1 px-2 py-2 text-sm hover:text-bordeaux',
-          pathname.startsWith('/domaines/') && 'text-bordeaux',
+          'inline-flex items-center gap-1 border-b px-2 py-2 text-sm transition-colors duration-200 hover:text-ivoire',
+          pathname.startsWith('/domaines/') ? 'border-bordeaux-soft text-ivoire' : 'border-transparent text-ivoire/80',
         )}
         aria-expanded={open}
         onClick={() => setOpen(!open)}
@@ -38,12 +40,12 @@ function DomainesMenu() {
         <ChevronDown className={cn('size-4 transition-transform', open && 'rotate-180')} strokeWidth={1.5} aria-hidden />
       </button>
       {open && (
-        <div className="absolute left-0 top-full z-50 mt-2 w-72 border border-line bg-papier p-2 shadow-soft">
+        <div className="on-light absolute left-0 top-full z-50 mt-2 w-72 border border-line border-t-2 border-t-bordeaux bg-papier p-2 text-encre shadow-lift">
           {DOMAINES.map((d) => (
             <Link
               key={d.slug}
               onClick={() => setOpen(false)}
-              className="block px-3 py-2.5 text-sm hover:bg-creme"
+              className="block px-3 py-2.5 text-sm transition-colors duration-200 hover:bg-bordeaux-pale hover:text-bordeaux"
               to={`/domaines/${d.slug}`}
             >
               {d.nom}
@@ -63,13 +65,17 @@ function MobileMenu() {
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Trigger asChild>
-        <button type="button" className="grid size-11 place-items-center border border-line" aria-label="Ouvrir le menu">
+        <button
+          type="button"
+          className="grid size-11 place-items-center border border-white/25 text-ivoire transition-colors duration-200 hover:border-bordeaux-soft"
+          aria-label="Ouvrir le menu"
+        >
           <Menu className="size-5" strokeWidth={1.5} />
         </button>
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-40 bg-encre/30" />
-        <Dialog.Content className="fixed inset-y-0 right-0 z-50 w-[min(90vw,420px)] overflow-y-auto bg-ivoire p-6 shadow-lift">
+        <Dialog.Content className="on-light fixed inset-y-0 right-0 z-50 w-[min(90vw,420px)] overflow-y-auto border-t-4 border-bordeaux bg-ivoire p-6 shadow-lift">
           <div className="flex items-center justify-between">
             <Logo tone="light" />
             <Dialog.Close asChild>
@@ -108,10 +114,10 @@ function MobileMenu() {
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-ivoire/95 backdrop-blur-sm">
+    <header className="on-dark sticky top-0 z-40 border-b border-white/10 bg-bordeaux-deep text-ivoire">
       <div className="container flex h-[76px] items-center justify-between gap-5">
         <Link to="/" aria-label="Maison Clerc, accueil">
-          <Logo tone="light" />
+          <Logo tone="dark" />
         </Link>
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Navigation principale">
           <NavLink className={linkCls} to="/offres">
@@ -124,7 +130,7 @@ export function Header() {
             </NavLink>
           ))}
         </nav>
-        <Button asChild className="hidden lg:inline-flex">
+        <Button asChild variant="white" className="hidden lg:inline-flex">
           <Link to="/contact">Réserver 30 min</Link>
         </Button>
         <div className="lg:hidden">

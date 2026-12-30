@@ -10,7 +10,7 @@
   h2 { @apply text-[36px] font-medium leading-[1.05] md:text-[48px] lg:text-[56px]; letter-spacing: -0.01em; }
   h3 { @apply text-[22px] font-semibold leading-tight md:text-2xl; }
   :focus-visible { outline: 2px solid #5C1A27; outline-offset: 3px; border-radius: 2px; }
-  .bg-noir :focus-visible, .section-dark :focus-visible, .cta-panel :focus-visible { outline-color: #C99AA2; }
+  .on-dark :focus-visible, .bg-noir :focus-visible, .section-dark :focus-visible, .section-bordeaux :focus-visible, .cta-panel :focus-visible { outline-color: #C99AA2; }
   .on-light :focus-visible { outline-color: #5C1A27; }
   ::selection { background: #5C1A27; color: #F5F0E6; }
 }
@@ -21,7 +21,14 @@
   .section-light { @apply bg-ivoire text-encre; }
   .section-alt { @apply bg-creme text-encre; }
   .lead { @apply text-base leading-relaxed text-muted md:text-lg; }
-  .section-dark .lead { @apply text-muted-dark; }
+  /* Section pleine en bordeaux profond : même rôle que section-dark, dans la couleur de la marque */
+  .section-bordeaux { @apply bg-bordeaux-deep text-ivoire; background-image: radial-gradient(90% 120% at 100% 0%, rgba(107, 34, 50, 0.9) 0%, transparent 60%); }
+  /* Fonds sombres (noir ou bordeaux) : les composants clairs basculent sur leurs teintes lisibles (contraste ≥ 4,5:1) */
+  :is(.section-dark, .section-bordeaux) :is(.lead, .text-muted) { @apply text-muted-dark; }
+  :is(.section-dark, .section-bordeaux) :is(.eyebrow, .accent, .numero, .text-bordeaux) { @apply text-bordeaux-soft; }
+  :is(.section-dark, .section-bordeaux) .card { @apply border-white/15 bg-white/[0.04]; }
+  :is(.section-dark, .section-bordeaux) :is(.border-line, .divide-line > :not([hidden]) ~ :not([hidden])) { @apply border-white/15; }
+  :is(.section-dark, .section-bordeaux) .filet { @apply bg-white/15; }
   /* Cartes : filet fin, angles presque droits, pas d'ombre marquée */
   .card { @apply rounded-[2px] border border-line bg-papier; }
   .card-dark { @apply rounded-[2px] border border-white/10 bg-white/[0.03]; }
@@ -38,10 +45,8 @@
   .chip { @apply inline-flex items-center gap-1.5 border border-line px-2 py-0.5 text-[11px] font-medium uppercase tracking-[0.14em]; }
   /* Numéro de section ou d'étape en chiffres romains : « I. », « II. » */
   .numero { @apply font-display text-2xl italic text-bordeaux; }
-  .section-dark .numero { @apply text-bordeaux-soft; }
   /* Filet horizontal fin */
   .filet { @apply h-px w-full bg-line; }
-  .section-dark .filet { @apply bg-white/10; }
   /* Panneau d'appel à l'action : bordeaux profond, à peine éclairé en haut à droite */
   .cta-panel { background: radial-gradient(120% 140% at 90% 0%, #6B2232 0%, #4A1420 45%, #2A0B12 100%); @apply text-ivoire; }
 }

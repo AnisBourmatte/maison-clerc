@@ -131,7 +131,7 @@ export function FinalCta({
               <BookButton variant="white" />
               {secondary && (
                 <Button asChild variant="outline-dark" size="lg">
-                  <Link to="/calculateur">Estimer le temps perdu</Link>
+                  <Link to="/test">Faire le test en 2 minutes</Link>
                 </Button>
               )}
               {children}

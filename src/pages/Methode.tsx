@@ -77,7 +77,7 @@ export default function Methode() {
           </ol>
         </div>
       </section>
-      <section className="section section-alt" aria-labelledby="t-gf">
+      <section className="section section-bordeaux" aria-labelledby="t-gf">
         <div className="container">
           <SectionTitle
             id="t-gf"
