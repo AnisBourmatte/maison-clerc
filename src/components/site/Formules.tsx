@@ -13,8 +13,9 @@ function FormuleCard({ f, delay, titre: Titre }: { f: Formule; delay: number; ti
       <article
         aria-labelledby={`f-${f.id}`}
         className={cn(
-          'relative flex flex-1 flex-col border bg-papier p-6 md:p-7',
-          f.conseille ? 'border-bordeaux shadow-lift lg:-translate-y-3' : 'border-line',
+          'survol-carte relative flex flex-1 flex-col border bg-papier p-6 md:p-7',
+          // La carte conseillée est déjà surélevée : au survol, elle monte un peu plus au lieu de redescendre.
+          f.conseille ? 'border-bordeaux shadow-lift lg:-translate-y-3 motion-safe:lg:hover:-translate-y-4' : 'border-line',
         )}
       >
         {f.conseille ? (

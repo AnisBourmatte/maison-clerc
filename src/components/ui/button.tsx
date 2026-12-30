@@ -4,7 +4,8 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[2px] font-medium tracking-[0.02em] transition-colors duration-200 disabled:pointer-events-none disabled:opacity-60 [&_svg]:size-4 [&_svg]:shrink-0',
+  // Survol : légère montée et ombre, la flèche finale avance ; appui : le bouton redescend (retour tactile).
+  'bouton inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[2px] font-medium tracking-[0.02em] transition-[color,background-color,border-color,box-shadow,transform] duration-200 ease-out hover:shadow-soft motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0 disabled:pointer-events-none disabled:opacity-60 [&_svg]:size-4 [&_svg]:shrink-0',
   {
     variants: {
       variant: {

@@ -107,7 +107,7 @@ export default function Domaine({ slug }: { slug: string }) {
       )}
       <section className="section section-alt" aria-labelledby="t-formule">
         <div className="container">
-          <div className="overflow-hidden rounded-[2px] border border-line bg-papier shadow-soft">
+          <div className="survol-carte overflow-hidden rounded-[2px] border border-line bg-papier shadow-soft">
             <div className="bg-bordeaux px-6 py-4 text-ivoire md:px-9">
               <p className="eyebrow eyebrow-dark">Formule conseillée</p>
               <h2 id="t-formule" className="mt-1 text-[32px]">

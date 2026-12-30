@@ -88,10 +88,13 @@ export default function Methode() {
           />
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {GARDE_FOUS.map(({ Icon, t, d }, i) => (
-              <Reveal as="li" key={t} delay={(i % 3) * 50} className="card p-6">
-                <Icon className="size-5 text-bordeaux" strokeWidth={1.25} aria-hidden />
-                <h3 className="mt-4">{t}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-muted">{d}</p>
+              <Reveal as="li" key={t} delay={(i % 3) * 50} className="flex">
+                {/* Survol sur l'élément interne : .reveal impose sa propre transformation. */}
+                <div className="card survol-carte w-full p-6">
+                  <Icon className="size-5 text-bordeaux" strokeWidth={1.25} aria-hidden />
+                  <h3 className="mt-4">{t}</h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-muted">{d}</p>
+                </div>
               </Reveal>
             ))}
           </ul>

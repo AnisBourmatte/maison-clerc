@@ -150,30 +150,33 @@ export default function Home() {
                 </Reveal>
               ))}
             </div>
-            <Reveal className="border border-line bg-papier p-5 shadow-soft md:p-7">
-              <div className="flex flex-wrap items-start justify-between gap-4">
-                <div>
-                  <p className="eyebrow">Un exemple de suivi</p>
-                  <h3 className="mt-4 font-display text-3xl font-medium">Une provision demandée lundi.</h3>
+            {/* Survol sur l'élément interne : .reveal impose sa propre transformation et annulerait l'élévation. */}
+            <Reveal>
+              <div className="survol-carte border border-line bg-papier p-5 shadow-soft md:p-7">
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div>
+                    <p className="eyebrow">Un exemple de suivi</p>
+                    <h3 className="mt-4 font-display text-3xl font-medium">Une provision demandée lundi.</h3>
+                  </div>
+                  <ExampleTag />
                 </div>
-                <ExampleTag />
+                <ol className="relative mt-7 space-y-0 border-l border-line pl-6">
+                  {FRISE.map((x, i) => (
+                    <li key={x.date} className="relative pb-6 last:pb-0">
+                      <span
+                        className="absolute -left-[31px] top-1 grid size-3 place-items-center rounded-full border border-bordeaux bg-papier"
+                        aria-hidden
+                      />
+                      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-bordeaux">{x.date}</p>
+                      <p className="mt-1 font-display text-xl">{x.texte}</p>
+                      <p className={`mt-1 text-[15px] leading-relaxed ${i === FRISE.length - 1 ? 'text-signe' : 'text-muted'}`}>{x.etat}</p>
+                    </li>
+                  ))}
+                </ol>
+                <p className="mt-6 border-t border-line pt-4 text-sm leading-relaxed text-muted">
+                  Exemple de séquence : les règles et le calendrier sont définis et validés avec le cabinet.
+                </p>
               </div>
-              <ol className="relative mt-7 space-y-0 border-l border-line pl-6">
-                {FRISE.map((x, i) => (
-                  <li key={x.date} className="relative pb-6 last:pb-0">
-                    <span
-                      className="absolute -left-[31px] top-1 grid size-3 place-items-center rounded-full border border-bordeaux bg-papier"
-                      aria-hidden
-                    />
-                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-bordeaux">{x.date}</p>
-                    <p className="mt-1 font-display text-xl">{x.texte}</p>
-                    <p className={`mt-1 text-[15px] leading-relaxed ${i === FRISE.length - 1 ? 'text-signe' : 'text-muted'}`}>{x.etat}</p>
-                  </li>
-                ))}
-              </ol>
-              <p className="mt-6 border-t border-line pt-4 text-sm leading-relaxed text-muted">
-                Exemple de séquence : les règles et le calendrier sont définis et validés avec le cabinet.
-              </p>
             </Reveal>
           </div>
         </div>
@@ -183,8 +186,8 @@ export default function Home() {
           <SectionTitle id="t-offres" eyebrow="Des formules claires" title="La bonne mesure" accent="pour votre cabinet." />
           <FormulesGrid />
           <div className="mt-8 text-center">
-            <Link className="text-sm font-semibold text-bordeaux underline-offset-4 hover:underline" to="/offres">
-              Comparer les trois formules <ArrowRight className="inline size-4" strokeWidth={1.5} />
+            <Link className="group text-sm font-semibold text-bordeaux underline-offset-4 hover:underline" to="/offres">
+              Comparer les trois formules <ArrowRight className="fleche inline size-4" strokeWidth={1.5} aria-hidden />
             </Link>
           </div>
         </div>
@@ -263,7 +266,7 @@ export default function Home() {
         <div className="container">
           <div className="relative mx-auto max-w-5xl">
             <div className="absolute inset-3 translate-x-3 translate-y-3 border border-bordeaux" aria-hidden />
-            <div className="relative border border-line bg-papier px-6 py-10 md:px-12 md:py-14">
+            <div className="survol-carte relative border border-line bg-papier px-6 py-10 md:px-12 md:py-14">
               <p className="eyebrow">Offre de lancement · 3 places</p>
               <h2 id="t-lancement" className="mt-4">
                 La mise en service Cabinet à <span className="accent">690 € HT.</span>

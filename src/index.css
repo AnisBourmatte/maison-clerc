@@ -67,11 +67,23 @@
   :is(.section-dark, .section-bordeaux) :is(.lead, .text-muted) { @apply text-muted-dark; }
   :is(.section-dark, .section-bordeaux) :is(.eyebrow, .accent, .numero, .text-bordeaux) { @apply text-bordeaux-soft; }
   :is(.section-dark, .section-bordeaux) .card { @apply border-white/15 bg-white/[0.04]; }
-  :is(.section-dark, .section-bordeaux) :is(.border-line, .divide-line > :not([hidden]) ~ :not([hidden])) { @apply border-white/15; }
+  /* Deux règles séparées : regroupées dans un même :is(), elles prendraient la spécificité du sélecteur de divide-line
+     et écraseraient la bordure de survol des cartes. */
+  :is(.section-dark, .section-bordeaux) .border-line { @apply border-white/15; }
+  :is(.section-dark, .section-bordeaux) .divide-line > :not([hidden]) ~ :not([hidden]) { @apply border-white/15; }
   :is(.section-dark, .section-bordeaux) .filet { @apply bg-white/15; }
   /* Cartes : filet fin, angles presque droits, pas d'ombre marquée */
   .card { @apply rounded-[2px] border border-line bg-papier; }
   .card-dark { @apply rounded-[2px] border border-white/10 bg-white/[0.03]; }
+  /* Survol d'une carte : élévation légère (transformation + ombre, aucune propriété de mise en page), bordure teintée.
+     Le déplacement est réservé à motion-safe : rien ne bouge si le visiteur demande moins d'animations. */
+  .survol-carte { @apply transition-[transform,box-shadow,border-color] duration-300 ease-out hover:border-bordeaux/40 hover:shadow-lift motion-safe:hover:-translate-y-1; }
+  :is(.section-dark, .section-bordeaux) .survol-carte { @apply hover:border-white/30; }
+  /* Flèche qui avance au survol de son conteneur (lien, carte, bouton) */
+  .fleche { @apply transition-transform duration-300 ease-out motion-safe:group-hover:translate-x-1; }
+  /* Bouton (classe posée par components/ui/button.tsx) : son icône finale, une flèche en général, avance au survol */
+  .bouton > svg:last-child { @apply transition-transform duration-200 ease-out; }
+  .bouton:hover > svg:last-child { @apply motion-safe:translate-x-1; }
   .example-tag { @apply inline-flex items-center gap-1.5 border px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-[0.14em]; }
 
   /* Sur-titre : petites capitales espacées précédées d'un filet bordeaux */

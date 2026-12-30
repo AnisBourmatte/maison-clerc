@@ -49,9 +49,9 @@ export default function Offres() {
             <p className="text-lg font-semibold">Vous hésitez ?</p>
             <Link
               to="/test"
-              className="inline-flex items-center gap-1.5 py-1 text-lg font-semibold text-bordeaux underline-offset-4 hover:underline"
+              className="group inline-flex items-center gap-1.5 py-1 text-lg font-semibold text-bordeaux underline-offset-4 hover:underline"
             >
-              Faites le test en 2 minutes <ArrowRight className="size-4" strokeWidth={1.5} aria-hidden />
+              Faites le test en 2 minutes <ArrowRight className="fleche size-4" strokeWidth={1.5} aria-hidden />
             </Link>
           </Reveal>
         </div>

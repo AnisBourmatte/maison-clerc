@@ -137,7 +137,7 @@ function Resultat({ activite, reponses, onRecommencer }: { activite: string; rep
         Votre résultat
       </h2>
 
-      <div className="overflow-hidden rounded-[2px] border border-line bg-papier shadow-soft">
+      <div className="survol-carte overflow-hidden rounded-[2px] border border-line bg-papier shadow-soft">
         <div className="bg-bordeaux px-6 py-4 text-ivoire md:px-8">
           <p className="eyebrow eyebrow-dark">Votre résultat</p>
           <p className="mt-1 font-display text-3xl">La formule qui correspond à vos priorités</p>
@@ -180,15 +180,12 @@ function Resultat({ activite, reponses, onRecommencer }: { activite: string; rep
       </div>
 
       {domaine && (
-        <Link
-          to={`/domaines/${domaine.slug}`}
-          className="card group flex items-center justify-between gap-4 p-5 transition-colors hover:border-bordeaux md:p-6"
-        >
+        <Link to={`/domaines/${domaine.slug}`} className="card survol-carte group flex items-center justify-between gap-4 p-5 md:p-6">
           <span>
             <span className="eyebrow">Votre domaine</span>
             <span className="mt-1 block font-display text-lg font-bold">Voir la page {domaine.nom}</span>
           </span>
-          <ArrowRight className="size-5 shrink-0 text-bordeaux transition-transform group-hover:translate-x-0.5" aria-hidden />
+          <ArrowRight className="fleche size-5 shrink-0 text-bordeaux" aria-hidden />
         </Link>
       )}
 
