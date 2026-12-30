@@ -19,6 +19,8 @@ function ScrollToTop() {
 }
 
 export function Layout() {
+  // Clé sur le chemin : chaque changement de page rejoue l'animation d'entrée (.page-enter) ; une ancre (#…) ne la rejoue pas.
+  const { pathname } = useLocation()
   return (
     <TooltipProvider delayDuration={150}>
       <a
@@ -32,7 +34,9 @@ export function Layout() {
       <Header />
       <main id="contenu" tabIndex={-1} className="outline-none">
         <Suspense fallback={<div className="min-h-[60vh] bg-ivoire" aria-busy="true" />}>
-          <Outlet />
+          <div key={pathname} className="page-enter">
+            <Outlet />
+          </div>
         </Suspense>
       </main>
       <Footer />
